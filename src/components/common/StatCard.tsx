@@ -27,15 +27,15 @@ const valueClasses: Record<NonNullable<StatCardProps["valueTone"]>, string> = {
   success: "text-success-text",
 }
 
-/** Label (12px muted) → number (Poppins 600, 28px) → hint line (12px). */
+/** Label (12px muted) → number (Poppins 600, 32px) → hint line (12px). */
 export function StatCard({ label, value, hint, hintTone = "muted", valueTone = "default", className }: StatCardProps) {
   return (
     <div
       data-slot="stat-card"
       className={cn("flex min-w-0 flex-col gap-1 rounded-xl border bg-card p-4 shadow-card md:p-5", className)}
     >
-      <p className="truncate text-xs text-muted-foreground">{label}</p>
-      <p className={cn("font-heading text-[28px] leading-9 font-semibold tracking-[-0.01em]", valueClasses[valueTone])}>
+      <p className="truncate text-xs text-muted-foreground" title={label}>{label}</p>
+      <p className={cn("mt-0.5 font-heading text-[32px] leading-10 font-semibold tracking-[-0.01em]", valueClasses[valueTone])}>
         {value}
       </p>
       {hint ? <p className={cn("truncate text-xs", hintClasses[hintTone])}>{hint}</p> : null}
