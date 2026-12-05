@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Building2, Package, Search, TriangleAlert } from "lucide-react"
+import { Building2, Package, Plus, Search, TriangleAlert } from "lucide-react"
 
 import {
   CommandDialog,
@@ -103,6 +103,13 @@ export function SearchCommand({ className }: { className?: string }) {
                 </span>
               </CommandItem>
             ))}
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="Actions">
+            <CommandItem value="New incident log" onSelect={() => go(`${window.location.pathname}?new=1`)}>
+              <Plus aria-hidden="true" />
+              New incident
+            </CommandItem>
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Go to">

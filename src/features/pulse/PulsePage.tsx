@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react"
-import { Link } from "react-router-dom"
 import { Plus, Share2 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -15,6 +14,7 @@ import { HotList } from "./HotList"
 import { HubHealthCard } from "./HubHealthCard"
 import { PulseStats } from "./PulseStats"
 import { QueueCard } from "./QueueCard"
+import { useNewIncidentSheet } from "@/features/incidents/new/useNewIncidentSheet"
 
 type Range = "today" | "7d" | "30d"
 const ranges = [
@@ -28,6 +28,7 @@ const HOT_LIST_IDS = ["INC-3112", "INC-3109", "INC-3104", "INC-3101", "INC-3098"
 
 export function PulsePage() {
   const [range, setRange] = useState<Range>("today")
+  const { setOpen: setSheetOpen } = useNewIncidentSheet()
   const [takenIds, setTakenIds] = useState<ReadonlySet<string>>(() => new Set())
   const me = personById(currentUserId)
   const firstName = me?.name.split(" ")[0] ?? "there"
@@ -84,10 +85,8 @@ export function PulsePage() {
             <Button variant="secondary" onClick={share}>
               <Share2 /> Share
             </Button>
-            <Button asChild>
-              <Link to="/incidents?new=1">
-                <Plus /> New incident
-              </Link>
+            <Button onClick={() => setSheetOpen(true)}>
+              <Plus /> New incident
             </Button>
           </>
         }

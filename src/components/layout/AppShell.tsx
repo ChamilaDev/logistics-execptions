@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom"
 
 import { Sidebar } from "@/components/layout/Sidebar"
 import { Topbar } from "@/components/layout/Topbar"
+import { NewIncidentSheet } from "@/features/incidents/new/NewIncidentSheet"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 
 /**
@@ -40,6 +41,8 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+
+      <NewIncidentSheet />
 
       <Sheet open={navOpen} onOpenChange={setNavOpen}>
         <SheetContent side="left" className="w-[272px] gap-0 bg-sidebar p-0 sm:max-w-[272px]">
