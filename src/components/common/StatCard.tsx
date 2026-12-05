@@ -1,0 +1,44 @@
+import type * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+type HintTone = "muted" | "danger" | "success"
+
+type StatCardProps = {
+  label: string
+  value: React.ReactNode
+  hint?: React.ReactNode
+  /** Colour the hint red/green when it describes a change. */
+  hintTone?: HintTone
+  /** Colour the number itself (e.g. a breach count). */
+  valueTone?: "default" | "danger" | "success"
+  className?: string
+}
+
+const hintClasses: Record<HintTone, string> = {
+  muted: "text-muted-foreground",
+  danger: "text-danger-text font-medium",
+  success: "text-success-text font-medium",
+}
+
+const valueClasses: Record<NonNullable<StatCardProps["valueTone"]>, string> = {
+  default: "text-foreground",
+  danger: "text-danger-text",
+  success: "text-success-text",
+}
+
+/** Label (12px muted) → number (Poppins 600, 28px) → hint line (12px). */
+export function StatCard({ label, value, hint, hintTone = "muted", valueTone = "default", className }: StatCardProps) {
+  return (
+    <div
+      data-slot="stat-card"
+      className={cn("flex min-w-0 flex-col gap-1 rounded-xl border bg-card p-4 shadow-card md:p-5", className)}
+    >
+      <p className="truncate text-xs text-muted-foreground">{label}</p>
+      <p className={cn("font-heading text-[28px] leading-9 font-semibold tracking-[-0.01em]", valueClasses[valueTone])}>
+        {value}
+      </p>
+      {hint ? <p className={cn("truncate text-xs", hintClasses[hintTone])}>{hint}</p> : null}
+    </div>
+  )
+}

@@ -1,13 +1,15 @@
 /* Driftwatch theme for Tailwind v4 + shadcn/ui.
-   Copy to src/index.css. Light is the default; the .dark class on <html> switches every token.
+   Light is the default; the .dark class on <html> switches every token.
+   .light / .dark on any element force that theme for its subtree (used by the /kit side-by-side preview).
    Based on monday.com's Vibe palette, softened and rounded. */
 @import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
 
-:root {
+:root,
+.light {
   --radius: 1rem;                 /* 16px cards; see @theme for the scale */
 
   /* surfaces */
@@ -46,6 +48,7 @@
   /* emphasis text (KPIs, breach timers) */
   --danger-text: #c61111;
   --success-text: #00854d;
+  --on-light: #1f2033;            /* text on light, saturated fills (avatars, tiles); same in both themes */
 
   /* status pills: soft background + strong text */
   --status-red-bg: #fbe4e8;    --status-red: #c61111;
@@ -184,6 +187,7 @@
   --color-ring: var(--ring);
   --color-danger-text: var(--danger-text);
   --color-success-text: var(--success-text);
+  --color-on-light: var(--on-light);
 
   --color-status-red: var(--status-red);       --color-status-red-bg: var(--status-red-bg);
   --color-status-orange: var(--status-orange); --color-status-orange-bg: var(--status-orange-bg);

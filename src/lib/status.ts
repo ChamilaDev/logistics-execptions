@@ -24,6 +24,30 @@ export const toneFill: Record<Tone, string> = {
   grey: "bg-vivid-grey",
 };
 
+// Strong tone text on the panel (group titles, icons). Passes 4.5:1 on bg-card in both themes.
+export const toneText: Record<Tone, string> = {
+  red: "text-status-red",
+  orange: "text-status-orange",
+  yellow: "text-status-yellow",
+  green: "text-status-green",
+  blue: "text-status-blue",
+  purple: "text-status-purple",
+  grey: "text-status-grey",
+};
+
+// 4px left strip on the first column of grouped tables (vivid, decorative).
+export const toneStrip: Record<Tone, string> = {
+  red: "border-l-4 border-l-vivid-red",
+  orange: "border-l-4 border-l-vivid-orange",
+  yellow: "border-l-4 border-l-vivid-yellow",
+  green: "border-l-4 border-l-vivid-green",
+  blue: "border-l-4 border-l-primary",
+  purple: "border-l-4 border-l-vivid-purple",
+  grey: "border-l-4 border-l-vivid-grey",
+};
+
+export const tones: Tone[] = ["red", "orange", "yellow", "green", "blue", "purple", "grey"];
+
 export type Severity = "critical" | "high" | "medium" | "low";
 export const severity: Record<Severity, { label: string; tone: Tone }> = {
   critical: { label: "Critical", tone: "red" },
