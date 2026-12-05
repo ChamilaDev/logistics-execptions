@@ -38,7 +38,10 @@ export const router = createBrowserRouter([
         lazy: page(() => import("@/features/accounts/AccountLayout"), (m) => m.AccountLayout),
         children: [
           { index: true, lazy: page(accountTabs, (m) => m.AccountOverviewPage) },
+          { path: "shipments", lazy: page(accountTabs, (m) => m.AccountShipmentsPage) },
+          { path: "incidents", lazy: page(accountTabs, (m) => m.AccountIncidentsPage) },
           { path: "contacts", lazy: page(accountTabs, (m) => m.AccountContactsPage) },
+          { path: "contract", lazy: page(accountTabs, (m) => m.AccountContractPage) },
         ],
       },
       { path: "decisions", lazy: page(() => import("@/features/decisions/DecisionsPage"), (m) => m.DecisionsPage) },

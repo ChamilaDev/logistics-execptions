@@ -86,6 +86,29 @@ export const accountOnTimeWeekly: Record<string, { week: string; value: number }
   ],
 };
 
+// Account detail that only exists for the featured account (Velora Pharma).
+export type AccountExtraIncident = { id: string; title: string; shipmentId: string; severity: Severity; status: IncidentStatus; ownerId: string | null };
+export const accountDetail: Record<string, {
+  excursionsThisQuarter: number;
+  lastUpdate: { time: string; byId: string };
+  causes90d: { cause: string; count: number }[];
+  /** Open incidents that are not on today's board (the board only holds a sample). */
+  extraIncidents: AccountExtraIncident[];
+}> = {
+  velora: {
+    excursionsThisQuarter: 2,
+    lastUpdate: { time: "14:52", byId: "av" },
+    causes90d: [
+      { cause: "Cold-chain alarms", count: 6 }, { cause: "Port congestion", count: 4 },
+      { cause: "Customs & documents", count: 3 }, { cause: "Weather", count: 2 },
+    ],
+    extraIncidents: [
+      { id: "INC-3113", title: "Genset alarm near Venlo", shipmentId: "HR-58302", severity: "high", status: "working", ownerId: "av" },
+      { id: "INC-3079", title: "Missing GDP certificate", shipmentId: "HR-57702", severity: "medium", status: "recovering", ownerId: "sa" },
+    ],
+  },
+};
+
 // ---------- Hubs ----------
 export type Hub = { id: string; name: string; operators?: string; state: HubState; incidents: number; dwell: string; note: string; onSite?: number; x: number; y: number };
 // x/y = position on the 1000×700 schematic map (see reference/Network.dc.html)

@@ -18,7 +18,7 @@ import {
 import { accountById, shipmentCounts, shipments, workspace } from "@/data/mock-data"
 import { shipmentStatus, type ShipmentStatus } from "@/lib/status"
 import { cn } from "@/lib/utils"
-import { FilterMenu, activeToolClass } from "./FilterMenu"
+import { FilterMenu, activeToolClass } from "@/components/common/FilterMenu"
 import { ShipmentGroupTable } from "./ShipmentGroupTable"
 import { cardStatuses, emptyFilters, groupShipments, matches, type GroupBy, type ShipmentFilters } from "./shipmentsModel"
 
