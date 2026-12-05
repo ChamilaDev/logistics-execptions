@@ -296,6 +296,11 @@ export const detectionRules = [
   { id: "r4", on: true, parts: ["When customs places a ", { b: "hold" }, " on a shipment for a ", { chip: "key account" }, ", open a ", { sev: "high" }, " incident"], meta: ["Fired 21× this month"] },
   { id: "r5", on: false, parts: ["When wind at a hub is forecast above ", { chip: "60 km/h" }, ", warn every shipment due there in ", { chip: "24 hours" }], meta: ["Paused"] },
 ] as const;
+// Accent colours a workspace can pick for account emails (General settings). Data, not theme tokens.
+export const emailAccents = [
+  { id: "navy", label: "Navy", color: "#181b34" }, { id: "violet", label: "Violet", color: "#6161ff" }, { id: "blue", label: "Blue", color: "#0073ea" },
+  { id: "green", label: "Green", color: "#00854d" }, { id: "red", label: "Red", color: "#df2f4a" }, { id: "amber", label: "Amber", color: "#fdab3d" },
+];
 export const spendingLimits = [
   { role: "Coordinator", limit: "€1,000" }, { role: "Disruption Lead", limit: "€2,500" }, { role: "Operations Manager", limit: "€10,000" }, { role: "Admin", limit: "No limit" },
 ];
