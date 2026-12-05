@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Alerts — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1250px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="settings" hint-size="248px,1194px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<dc-import name="SettingsNav" active="alerts" theme="{{themeName}}" hint-size="232px,420px"></dc-import>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 20px">
+<div><h1>Alerts</h1><p class="muted small" style="margin-top: 2px">How Driftwatch reaches you. These are your own settings; teammates choose theirs.</p></div>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h3>What you hear about</h3>
+<table class="grid">
+<thead><tr><th style="text-align: left">Event</th><th style="width: 110px">In-app</th><th style="width: 110px">Email</th><th style="width: 110px">Mobile push</th></tr></thead>
+<tbody>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Critical incident opened</b><br><span class="small muted">Any hub, any account</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Critical incident opened"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Email for Critical incident opened"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Mobile push for Critical incident opened"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Commitment at risk</b><br><span class="small muted">ETA moves past the delivery slot</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Commitment at risk"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Email for Commitment at risk"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Mobile push for Commitment at risk"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Assigned to you</b><br><span class="small muted">Or a critical incident has no owner for 10 min</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Assigned to you"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Email for Assigned to you"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Mobile push for Assigned to you"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Approval needed</b><br><span class="small muted">A playbook is above your spending limit</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Approval needed"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Email for Approval needed"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Mobile push for Approval needed"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Escalated to you</b><br><span class="small muted">Someone pulls you into an incident</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Escalated to you"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Email for Escalated to you"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Mobile push for Escalated to you"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Tracking silent</b><br><span class="small muted">A carrier feed stops updating</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Tracking silent"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Email for Tracking silent"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Mobile push for Tracking silent"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Account replied</b><br><span class="small muted">A customer answers one of your messages</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Account replied"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Email for Account replied"></span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="Mobile push for Account replied"></span></td></tr>
+<tr><td style="padding: 10px 8px; white-space: normal"><b>Incident closed</b><br><span class="small muted">On incidents you own or follow</span></td><td class="c"><span class="toggle on" role="switch" aria-checked="true" aria-label="In-app for Incident closed"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Email for Incident closed"></span></td><td class="c"><span class="toggle" role="switch" aria-checked="false" aria-label="Mobile push for Incident closed"></span></td></tr></tbody></table>
+</section>
+<section class="card" style="padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div><h3>Email digest</h3><p class="small muted" style="margin: 2px 0 10px">Everything you didn’t get straight away, in one email.</p><div class="seg"><span>Off</span><span>Hourly</span><span class="on">Twice a day</span><span>Daily</span></div></div>
+<div><h3>Quiet hours</h3><p class="small muted" style="margin: 2px 0 10px">Critical incidents and approvals still come through.</p><div style="display: flex; gap: 8px; align-items: center"><span class="toggle on" role="switch" aria-checked="true" aria-label="Quiet hours on"></span><input class="input" aria-label="Quiet from" value="22:00" style="width: 90px"><span class="muted">to</span><input class="input" aria-label="Quiet until" value="06:30" style="width: 90px"></div></div>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h3>Account message defaults</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div><label class="fl" for="ch">Default channel</label><select id="ch" class="input"><option>Email</option></select></div>
+<div><label class="fl" for="tp">Default template</label><select id="tp" class="input"><option>Delay with recovery plan</option></select></div>
+</div>
+<div><label class="fl" for="sig">Sign-off</label><textarea id="sig" class="input" rows="3">Kind regards,
+Anika de Vries
+Halden &amp; Rowe Freight · Disruption Desk</textarea></div>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked> Always copy the account manager</label>
+</section>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button class="btn btn-tertiary">Discard</button><button class="btn btn-primary">Save changes</button></div>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

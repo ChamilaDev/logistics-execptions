@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings navigation</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.sn{display:block;padding:8px 12px;border-radius:4px;color:var(--text);font-weight:500;text-decoration:none!important}.sn:hover{background:var(--hover)}</style>
+</helmet>
+<nav class="dw {{themeClass}}" aria-label="Settings" style="width: 232px; flex: none; background: var(--panel); display: flex; flex-direction: column; gap: 2px">
+<h2 style="padding: 0 12px 12px">Settings</h2>
+<p class="small muted" style="padding: 4px 12px; font-weight: 600">Workspace</p>
+<a class="sn" href="SettingsWorkspace.dc.html" style="{{s.workspace}}">General</a>
+<a class="sn" href="SettingsRules.dc.html" style="{{s.rules}}">Detection rules</a>
+<a class="sn" href="SettingsAlerts.dc.html" style="{{s.alerts}}">Alerts</a>
+<a class="sn" href="SettingsConnections.dc.html" style="{{s.connections}}">Connections</a>
+<p class="small muted" style="padding: 12px 12px 4px; font-weight: 600">People</p>
+<a class="sn" href="SettingsTeam.dc.html" style="{{s.team}}">Team</a>
+<a class="sn" href="SettingsRoles.dc.html" style="{{s.roles}}">Roles &amp; access</a>
+<div class="card-raised" style="margin-top: 16px; padding: 12px">
+<p class="small" style="font-weight: 600">Your role: Disruption Lead</p>
+<p class="small muted" style="margin-top: 2px">You can change rules and alerts. Ask an Admin to change billing or remove people.</p>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["workspace","rules","alerts","connections","team","roles"],"default":"workspace"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":232,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'workspace';
+    const s = {};
+    ['workspace','rules','alerts','connections','team','roles'].forEach((k) => { s[k] = k === a ? 'background: var(--primary-sel); color: var(--primary-text); font-weight: 600' : ''; });
+    return { s, themeClass: this.props.theme === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

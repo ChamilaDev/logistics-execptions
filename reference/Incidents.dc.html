@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Incidents board — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1100px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="incidents" hint-size="248px,1044px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px"><h1>Incidents</h1><span class="chip">27 open</span></div>
+<div style="display: flex; gap: 8px; align-items: center">
+<span style="display: flex; margin-right: 4px"><span class="avatar" style="background: #0073ea; border: 2px solid var(--panel)">AV</span><span class="avatar" style="background: #037f4c; border: 2px solid var(--panel); margin-left: -8px">TW</span><span class="avatar" style="background: #9d50dd; border: 2px solid var(--panel); margin-left: -8px">LH</span><span class="avatar" style="background: var(--raised); color: var(--text); border: 2px solid var(--panel); margin-left: -8px">+5</span></span>
+<button class="btn btn-secondary">Automations</button>
+<button class="btn btn-secondary">Export</button>
+</div>
+</div>
+<div class="tabs">
+<span class="tab on">Main table</span><span class="tab">Kanban</span><span class="tab">Timeline</span><span class="tab">By hub</span><span class="tab" style="color: var(--primary-text)">+ Add view</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<a href="IncidentsNew.dc.html" class="btn btn-primary">New incident</a>
+<label style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: 10px; color: var(--text3); width: 220px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input aria-label="Search incidents" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: 14px Figtree, sans-serif; color: var(--text); width: 100%"></label>
+<button class="btn btn-tertiary">Person</button>
+<button class="btn btn-tertiary" style="background: var(--primary-sel); color: var(--primary-text)">Filter · 2</button>
+<button class="btn btn-tertiary">Sort</button>
+<button class="btn btn-tertiary">Group by: Severity</button>
+<button class="btn btn-tertiary">Hide columns</button>
+<span class="small muted" style="margin-left: auto">Hub is any of Rotterdam, Felixstowe, Antwerp, Hamburg · Status is not Resolved</span>
+</div>
+
+<div class="scrollx" style="display: flex; flex-direction: column; gap: 28px">
+<div>
+<p class="group-title" style="color: var(--red); margin-bottom: 8px">Critical — act now <span class="small muted" style="font-family: Figtree; font-weight: 400">3 incidents</span></p>
+<table class="grid" style="min-width: 1100px">
+<thead><tr><th style="width: 34px; border-left: 4px solid var(--red)"><input type="checkbox" aria-label="Select all critical"></th><th style="text-align: left; min-width: 260px">Incident</th><th>Account</th><th>Location</th><th style="width: 130px">Status</th><th>Owner</th><th>Breach in</th><th>Exposure</th><th>Updated</th></tr></thead>
+<tbody>
+<tr><td style="border-left: 4px solid var(--red)"><input type="checkbox" aria-label="Select INC-3112"></td><td><a href="Incident.dc.html" style="color: var(--text); font-weight: 600">INC-3112 · Reefer power loss</a><span class="small muted" style="margin-left: 6px">HR-58214</span></td><td>Velora Pharma</td><td>Rotterdam Maasvlakte</td><td class="p0"><span class="lbl lbl-full l-grey">Needs owner</span></td><td class="c"><span class="avatar" style="background: var(--raised); color: var(--text3); border: 1px dashed var(--ui-border)">?</span></td><td class="c" style="color: var(--red-strong); font-weight: 600">3 h 40 m</td><td class="c">€86,000</td><td class="c muted">8 m ago</td></tr>
+<tr><td style="border-left: 4px solid var(--red)"><input type="checkbox" aria-label="Select INC-3109"></td><td><b>INC-3109 · Temperature drift</b><span class="small muted" style="margin-left: 6px">HR-58190</span></td><td>Tavira Foods</td><td>Felixstowe</td><td class="p0"><span class="lbl lbl-full l-orange">Working on it</span></td><td class="c"><span class="avatar" style="background: #037f4c">TW</span></td><td class="c" style="color: var(--red-strong); font-weight: 600">5 h 10 m</td><td class="c">€41,500</td><td class="c muted">22 m ago</td></tr>
+<tr><td style="border-left: 4px solid var(--red)"><input type="checkbox" aria-label="Select INC-3106"></td><td><b>INC-3106 · Vessel diverted</b><span class="small muted" style="margin-left: 6px">HR-57932</span></td><td>Kestrel Medical</td><td>North Sea · MV Aurelia</td><td class="p0"><span class="lbl lbl-full l-red">Blocked</span></td><td class="c"><span class="avatar" style="background: #e2445c">MB</span></td><td class="c" style="color: var(--red-strong); font-weight: 600">7 h 05 m</td><td class="c">€29,800</td><td class="c muted">41 m ago</td></tr>
+<tr><td style="border-left: 4px solid var(--red); background: var(--raised)"></td><td style="background: var(--raised)"></td><td style="background: var(--raised)"></td><td style="background: var(--raised)"></td><td class="p0" style="background: var(--raised); padding: 6px"><div style="display: flex; height: 20px"><span class="l-grey" style="flex: 1"></span><span class="l-orange" style="flex: 1"></span><span class="l-red" style="flex: 1"></span></div></td><td style="background: var(--raised)"></td><td class="c small muted" style="background: var(--raised)">soonest 3 h 40 m</td><td class="c" style="background: var(--raised); font-weight: 600">€157,300</td><td style="background: var(--raised)"></td></tr>
+</tbody>
+</table>
+</div>
+
+<div>
+<p class="group-title" style="color: var(--orange); margin-bottom: 8px">High <span class="small muted" style="font-family: Figtree; font-weight: 400">9 incidents · showing 5</span></p>
+<table class="grid" style="min-width: 1100px">
+<thead><tr><th style="width: 34px; border-left: 4px solid var(--orange)"><input type="checkbox" aria-label="Select all high"></th><th style="text-align: left; min-width: 260px">Incident</th><th>Account</th><th>Location</th><th style="width: 130px">Status</th><th>Owner</th><th>Breach in</th><th>Exposure</th><th>Updated</th></tr></thead>
+<tbody>
+<tr><td style="border-left: 4px solid var(--orange)"><input type="checkbox" aria-label="Select INC-3104"></td><td><b>INC-3104 · Missed vessel cut-off</b><span class="small muted" style="margin-left: 6px">HR-58077</span></td><td>Okami Electronics</td><td>Antwerp Gateway</td><td class="p0"><span class="lbl lbl-full l-purple">Awaiting approval</span></td><td class="c"><span class="avatar" style="background: #9d50dd">LH</span></td><td class="c">9 h 00 m</td><td class="c">€122,000</td><td class="c muted">22 m ago</td></tr>
+<tr><td style="border-left: 4px solid var(--orange)"><input type="checkbox" aria-label="Select INC-3101"></td><td><b>INC-3101 · Customs hold</b><span class="small muted" style="margin-left: 6px">HR-57990</span></td><td>Brightfold Apparel</td><td>Hamburg CTA</td><td class="p0"><span class="lbl lbl-full l-orange">Working on it</span></td><td class="c"><span class="avatar" style="background: #0073ea">AV</span></td><td class="c">14 h 25 m</td><td class="c">€38,200</td><td class="c muted">1 h ago</td></tr>
+<tr><td style="border-left: 4px solid var(--orange)"><input type="checkbox" aria-label="Select INC-3100"></td><td><b>INC-3100 · Berth delay</b><span class="small muted" style="margin-left: 6px">HR-57961</span></td><td>Casa Lumen Furniture</td><td>Felixstowe</td><td class="p0"><span class="lbl lbl-full l-orange">Working on it</span></td><td class="c"><span class="avatar" style="background: #037f4c">TW</span></td><td class="c">16 h 10 m</td><td class="c">€17,400</td><td class="c muted">1 h ago</td></tr>
+<tr><td style="border-left: 4px solid var(--orange)"><input type="checkbox" aria-label="Select INC-3097"></td><td><b>INC-3097 · Chassis shortage</b><span class="small muted" style="margin-left: 6px">HR-57880</span></td><td>Polaris Auto Parts</td><td>Rotterdam Waalhaven</td><td class="p0"><span class="lbl lbl-full l-blue">Recovering</span></td><td class="c"><span class="avatar" style="background: #ff642e">SA</span></td><td class="c">19 h 30 m</td><td class="c">€54,900</td><td class="c muted">2 h ago</td></tr>
+<tr><td style="border-left: 4px solid var(--orange)"><input type="checkbox" aria-label="Select INC-3095"></td><td><b>INC-3095 · Missing EUR.1 certificate</b><span class="small muted" style="margin-left: 6px">HR-57842</span></td><td>Juniper Toys</td><td>Felixstowe</td><td class="p0"><span class="lbl lbl-full l-grey">Needs owner</span></td><td class="c"><span class="avatar" style="background: var(--raised); color: var(--text3); border: 1px dashed var(--ui-border)">?</span></td><td class="c">22 h 00 m</td><td class="c">€12,600</td><td class="c muted">3 h ago</td></tr>
+</tbody>
+</table>
+<button class="btn btn-tertiary" style="margin-top: 6px; color: var(--text2)">+ Add incident</button>
+</div>
+
+<div>
+<p class="group-title" style="color: var(--primary); margin-bottom: 8px">Medium &amp; low <span class="small muted" style="font-family: Figtree; font-weight: 400">15 incidents · showing 3</span></p>
+<table class="grid" style="min-width: 1100px">
+<thead><tr><th style="width: 34px; border-left: 4px solid var(--primary)"><input type="checkbox" aria-label="Select all medium and low"></th><th style="text-align: left; min-width: 260px">Incident</th><th>Account</th><th>Location</th><th style="width: 130px">Status</th><th>Owner</th><th>Breach in</th><th>Exposure</th><th>Updated</th></tr></thead>
+<tbody>
+<tr><td style="border-left: 4px solid var(--primary)"><input type="checkbox" aria-label="Select INC-3098"></td><td><b>INC-3098 · Rail strike</b><span class="small muted" style="margin-left: 6px">HR-57901</span></td><td>Nordwind Turbine Parts</td><td>Gdańsk DCT</td><td class="p0"><span class="lbl lbl-full l-blue">Recovering</span></td><td class="c"><span class="avatar" style="background: #e2445c">MB</span></td><td class="c">1 d 2 h</td><td class="c">€9,800</td><td class="c muted">1 h ago</td></tr>
+<tr><td style="border-left: 4px solid var(--primary)"><input type="checkbox" aria-label="Select INC-3093"></td><td><b>INC-3093 · Tracking silent 6 h</b><span class="small muted" style="margin-left: 6px">HR-57790</span></td><td>Greenleaf Grocers</td><td>A1 near Lyon</td><td class="p0"><span class="lbl lbl-full l-orange">Working on it</span></td><td class="c"><span class="avatar" style="background: #00a9ff">KM</span></td><td class="c">1 d 6 h</td><td class="c">€6,200</td><td class="c muted">4 h ago</td></tr>
+<tr><td style="border-left: 4px solid var(--primary)"><input type="checkbox" aria-label="Select INC-3090"></td><td><b>INC-3090 · Damaged pallet wrap</b><span class="small muted" style="margin-left: 6px">HR-57731</span></td><td>Casa Lumen Furniture</td><td>Milan Segrate</td><td class="p0"><span class="lbl lbl-full l-green">Resolved</span></td><td class="c"><span class="avatar" style="background: #ff642e">SA</span></td><td class="c muted">—</td><td class="c">€1,150</td><td class="c muted">5 h ago</td></tr>
+</tbody>
+</table>
+</div>
+<p class="group-title" style="color: var(--green)">▸ Resolved today <span class="small muted" style="font-family: Figtree; font-weight: 400">11 incidents</span></p>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

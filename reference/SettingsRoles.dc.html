@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Roles and access — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1250px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="settings" hint-size="248px,1194px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<dc-import name="SettingsNav" active="roles" theme="{{themeName}}" hint-size="232px,420px"></dc-import>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 940px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h1>Roles &amp; access</h1><p class="muted small" style="margin-top: 2px">What each role can do. Buttons someone can’t use say why, so nobody hits a dead end.</p></div><button class="btn btn-secondary">Preview as a role</button></div>
+<section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div class="card" style="padding: 14px; border-top: 4px solid #323338"><p style="font-weight: 600">Admin</p><p class="small muted" style="margin-top: 4px">Everything, including people and billing</p><p class="small" style="margin-top: 10px"><b>1</b> person</p></div>
+<div class="card" style="padding: 14px; border-top: 4px solid var(--purple)"><p style="font-weight: 600">Ops Manager</p><p class="small muted" style="margin-top: 4px">Approves spend up to €10k, owns reporting</p><p class="small" style="margin-top: 10px"><b>1</b> person</p></div>
+<div class="card" style="padding: 14px; border-top: 4px solid var(--primary)"><p style="font-weight: 600">Disruption Lead</p><p class="small muted" style="margin-top: 4px">Runs the desk, sets rules, approves to €2.5k</p><p class="small" style="margin-top: 10px"><b>1</b> person</p></div>
+<div class="card" style="padding: 14px; border-top: 4px solid var(--green)"><p style="font-weight: 600">Coordinator</p><p class="small muted" style="margin-top: 4px">Owns incidents and runs playbooks</p><p class="small" style="margin-top: 10px"><b>6</b> people</p></div>
+<div class="card" style="padding: 14px; border-top: 4px solid var(--orange)"><p style="font-weight: 600">Account Manager</p><p class="small muted" style="margin-top: 4px">Talks to accounts, sees their incidents</p><p class="small" style="margin-top: 10px"><b>2</b> people</p></div>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h3>Permissions</h3>
+<div class="scrollx"><table class="grid" style="min-width: 760px">
+<thead><tr><th style="text-align: left">Can…</th><th>Admin</th><th>Ops Manager</th><th>Disruption Lead</th><th>Coordinator</th><th>Account Manager</th></tr></thead>
+<tbody>
+<tr><td colspan="6" style="background: var(--raised); font-weight: 600">Incidents</td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Log incidents</b><br><span class="small muted">Open an incident on any shipment</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Change severity</b><br><span class="small muted">Raise or lower; the reason is recorded</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Assign owners</b><br><span class="small muted">Give or take ownership</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Close incidents</b><br><span class="small muted">Record cause, fix and outcome</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+<tr><td colspan="6" style="background: var(--raised); font-weight: 600">Decisions</td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Choose playbooks</b><br><span class="small muted">Pick a recovery option</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Approve spend</b><br><span class="small muted">Up to the role’s limit</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><b>€1k</b></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+<tr><td colspan="6" style="background: var(--raised); font-weight: 600">Accounts</td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Message accounts</b><br><span class="small muted">Send updates from an incident</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Edit contacts</b><br><span class="small muted">Add or change account contacts</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td></tr>
+<tr><td colspan="6" style="background: var(--raised); font-weight: 600">Workspace</td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Change rules</b><br><span class="small muted">Detection rules and limits</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+<tr><td style="padding: 8px; white-space: normal"><b>Manage people</b><br><span class="small muted">Invite, change roles, remove</span></td><td class="c"><span class="lbl l-green" style="height: 22px; font-size: 12px">Yes</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td><td class="c"><span class="muted" aria-label="Not allowed">—</span></td></tr>
+</tbody></table></div>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

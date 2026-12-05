@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1000px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="ledger" hint-size="248px,944px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 24px 0 40px 32px; display: flex; gap: 24px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div><h1>Ledger</h1><p class="muted small" style="margin-top: 2px; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>A permanent record of every change in Halden &amp; Rowe Freight. Entries can’t be edited or deleted.</p></div>
+<button class="btn btn-secondary">Export</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: 10px; color: var(--text3); width: 240px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input aria-label="Search the ledger" placeholder="Search actions, IDs, people" style="border: 0; outline: 0; background: transparent; font: 14px Figtree, sans-serif; color: var(--text); width: 100%"></label>
+<button class="btn btn-tertiary">Person</button><button class="btn btn-tertiary">Type</button><div class="seg"><span class="on">Today</span><span>7 days</span><span>All</span></div>
+<span class="small muted" style="margin-left: auto">412 entries today</span>
+</div>
+<div class="scrollx">
+<table class="grid" style="min-width: 900px">
+<thead><tr><th style="text-align: left">When</th><th style="text-align: left">Who</th><th style="text-align: left">Action</th><th style="width: 110px">Type</th><th style="text-align: left">On</th><th style="text-align: left">Change</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="muted">3 Dec, 14:52</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #0073ea; color: #fff; width: 24px; height: 24px; font-size: 10px">AV</span>Anika de Vries</span></td><td class=""><b>Sent account update</b></td><td class="p0"><span class="lbl lbl-full l-blue">Message</span></td><td class="mono">INC-3112</td><td class="">—</td><td class="c muted">Web app</td></tr>
+<tr><td class="muted">3 Dec, 14:44</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #0073ea; color: #fff; width: 24px; height: 24px; font-size: 10px">AV</span>Anika de Vries</span></td><td class=""><b>Ran playbook</b></td><td class="p0"><span class="lbl lbl-full l-purple">Decision</span></td><td class="mono">INC-3112</td><td class="">→ Playbook A · €1,250</td><td class="c muted">Web app</td></tr>
+<tr><td class="muted" style="background: var(--primary-sel)">3 Dec, 14:40</td><td class="" style="background: var(--primary-sel)"><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #0073ea; color: #fff; width: 24px; height: 24px; font-size: 10px">AV</span>Anika de Vries</span></td><td class="" style="background: var(--primary-sel)"><b>Took ownership</b></td><td class="p0" style="background: var(--primary-sel)"><span class="lbl lbl-full l-orange">Incident</span></td><td class="mono" style="background: var(--primary-sel)">INC-3112</td><td class="" style="background: var(--primary-sel)">Unassigned → Anika de Vries</td><td class="c muted" style="background: var(--primary-sel)">Web app</td></tr>
+<tr><td class="muted">3 Dec, 14:12</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #6161ff; color: #fff; width: 24px; height: 24px; font-size: 10px">DW</span>Driftwatch</span></td><td class=""><b>Opened incident</b></td><td class="p0"><span class="lbl lbl-full l-orange">Incident</span></td><td class="mono">INC-3112</td><td class="">Severity Critical</td><td class="c muted">Automatic</td></tr>
+<tr><td class="muted">3 Dec, 13:58</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #9d50dd; color: #fff; width: 24px; height: 24px; font-size: 10px">LH</span>Lena Hoffmann</span></td><td class=""><b>Requested approval</b></td><td class="p0"><span class="lbl lbl-full l-purple">Decision</span></td><td class="mono">INC-3104</td><td class="">Air uplift · €3,950</td><td class="c muted">Web app</td></tr>
+<tr><td class="muted">3 Dec, 13:41</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #037f4c; color: #fff; width: 24px; height: 24px; font-size: 10px">TW</span>Tomasz Wójcik</span></td><td class=""><b>Sent account update</b></td><td class="p0"><span class="lbl lbl-full l-blue">Message</span></td><td class="mono">INC-3109</td><td class="">New ETA 4 Dec, 09:30</td><td class="c muted">Mobile</td></tr>
+<tr><td class="muted">3 Dec, 13:20</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #e2445c; color: #fff; width: 24px; height: 24px; font-size: 10px">MB</span>Marco Bianchi</span></td><td class=""><b>Changed status</b></td><td class="p0"><span class="lbl lbl-full l-orange">Incident</span></td><td class="mono">INC-3098</td><td class="">Working on it → Recovering</td><td class="c muted">Web app</td></tr>
+<tr><td class="muted">3 Dec, 12:10</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #ff642e; color: #fff; width: 24px; height: 24px; font-size: 10px">SA</span>Sofia Almeida</span></td><td class=""><b>Closed incident</b></td><td class="p0"><span class="lbl lbl-full l-orange">Incident</span></td><td class="mono">INC-3090</td><td class="">On time · €1,150</td><td class="c muted">Web app</td></tr>
+<tr><td class="muted">3 Dec, 11:02</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #cab641; color: var(--on-light); width: 24px; height: 24px; font-size: 10px">JB</span>Jonas Berg</span></td><td class=""><b>Changed rule</b></td><td class="p0"><span class="lbl lbl-full l-grey">Settings</span></td><td class="mono">Reefer alarm rule</td><td class="">20 → 15 minutes</td><td class="c muted">Web app</td></tr>
+<tr><td class="muted">3 Dec, 09:47</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #6161ff; color: #fff; width: 24px; height: 24px; font-size: 10px">DW</span>Driftwatch</span></td><td class=""><b>Raised severity</b></td><td class="p0"><span class="lbl lbl-full l-orange">Incident</span></td><td class="mono">INC-3106</td><td class="">High → Critical</td><td class="c muted">Automatic</td></tr>
+<tr><td class="muted">3 Dec, 08:15</td><td class=""><span style="display: flex; gap: 8px; align-items: center"><span class="avatar" style="background: #00c875; color: var(--on-light); width: 24px; height: 24px; font-size: 10px">EM</span>Elise Martin</span></td><td class=""><b>Added contact</b></td><td class="p0"><span class="lbl lbl-full l-green">Account</span></td><td class="mono">Velora Pharma</td><td class="">Clara Duarte</td><td class="c muted">Web app</td></tr></tbody></table>
+</div>
+</div>
+<aside aria-label="Entry details" style="width: 340px; flex: none; border-left: 1px solid var(--border); padding: 0 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h3>Took ownership</h3><p class="small muted">Thursday 3 December 2026 · 14:40:17 CET</p></div><button class="icon-btn" aria-label="Close entry details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px" class="small">
+<dt class="muted">Who</dt><dd style="margin: 0; text-align: right">Anika de Vries</dd>
+<dt class="muted">Role</dt><dd style="margin: 0; text-align: right">Disruption Lead</dd>
+<dt class="muted">On</dt><dd style="margin: 0; text-align: right"><a href="Incident.dc.html">INC-3112</a></dd>
+<dt class="muted">Before</dt><dd style="margin: 0; text-align: right">Unassigned</dd>
+<dt class="muted">After</dt><dd style="margin: 0; text-align: right; font-weight: 600">Anika de Vries</dd>
+<dt class="muted">Source</dt><dd style="margin: 0; text-align: right">Web app · Rotterdam office</dd>
+<dt class="muted">Entry</dt><dd style="margin: 0; text-align: right" class="mono">lg_7Hq2Xc91</dd>
+</dl>
+<div class="card-raised" style="padding: 12px 14px">
+<p class="small" style="font-weight: 600; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green-strong)" stroke-width="2.4" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Chain verified</p>
+<p class="small mono muted" style="margin-top: 6px; word-break: break-all">this 9f3a…c217<br>prev 41be…08d9</p>
+<p class="small muted" style="margin-top: 6px">Fixes are added as new entries; nothing is overwritten.</p>
+</div>
+</aside>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

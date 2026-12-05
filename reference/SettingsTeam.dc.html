@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Team — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1000px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="settings" hint-size="248px,944px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<dc-import name="SettingsNav" active="team" theme="{{themeName}}" hint-size="232px,420px"></dc-import>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 940px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h1>Team</h1><p class="muted small" style="margin-top: 2px">10 active · 1 invited · 5 on shift right now</p></div><button class="btn btn-primary">Invite people</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: 10px; color: var(--text3); width: 260px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input aria-label="Search people" placeholder="Search people or teams" style="border: 0; outline: 0; background: transparent; font: 14px Figtree, sans-serif; color: var(--text); width: 100%"></label>
+<button class="btn btn-tertiary">Role</button><button class="btn btn-tertiary">Desk</button><button class="btn btn-tertiary">Status</button>
+</div>
+<div class="scrollx"><table class="grid" style="min-width: 760px">
+<thead><tr><th style="text-align: left">Name</th><th style="text-align: left">Role</th><th style="text-align: left">Team</th><th style="width: 120px">Status</th><th>Open incidents</th><th>Last seen</th></tr></thead>
+<tbody>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #0073ea; color: #fff">AV</span><span><b>Anika de Vries</b> <span class="chip chip-brand" style="height: 20px">(you)</span><br><span class="small muted">anika.devries@haldenrowe.example</span></span></span></td><td>Disruption Lead</td><td class="muted">Disruption Desk · Rotterdam</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">4</td><td class="c muted">now</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #cab641; color: var(--on-light)">JB</span><span><b>Jonas Berg</b><br><span class="small muted">jonas.berg@haldenrowe.example</span></span></span></td><td>Operations Manager</td><td class="muted">Operations</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">0</td><td class="c muted">6 m ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #037f4c; color: #fff">TW</span><span><b>Tomasz Wójcik</b><br><span class="small muted">tomasz.wojcik@haldenrowe.example</span></span></span></td><td>Coordinator</td><td class="muted">Disruption Desk · Rotterdam</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">5</td><td class="c muted">2 m ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #9d50dd; color: #fff">LH</span><span><b>Lena Hoffmann</b><br><span class="small muted">lena.hoffmann@haldenrowe.example</span></span></span></td><td>Coordinator</td><td class="muted">Disruption Desk · Hamburg</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">4</td><td class="c muted">9 m ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #e2445c; color: #fff">MB</span><span><b>Marco Bianchi</b><br><span class="small muted">marco.bianchi@haldenrowe.example</span></span></span></td><td>Coordinator</td><td class="muted">Disruption Desk · Milan</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">3</td><td class="c muted">14 m ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #ff642e; color: #fff">SA</span><span><b>Sofia Almeida</b><br><span class="small muted">sofia.almeida@haldenrowe.example</span></span></span></td><td>Coordinator</td><td class="muted">Disruption Desk · Rotterdam</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">3</td><td class="c muted">21 m ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #00a9ff; color: #fff">KM</span><span><b>Kenji Mori</b><br><span class="small muted">kenji.mori@haldenrowe.example</span></span></span></td><td>Coordinator</td><td class="muted">Disruption Desk · Singapore</td><td class="p0"><span class="lbl lbl-full l-orange">Off shift</span></td><td class="c">1</td><td class="c muted">6 h ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #00c875; color: var(--on-light)">EM</span><span><b>Elise Martin</b><br><span class="small muted">elise.martin@haldenrowe.example</span></span></span></td><td>Account Manager</td><td class="muted">Key Accounts</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">0</td><td class="c muted">18 m ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #784bd1; color: #fff">RT</span><span><b>Rui Tanaka</b><br><span class="small muted">rui.tanaka@haldenrowe.example</span></span></span></td><td>Account Manager</td><td class="muted">Accounts · APAC</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">0</td><td class="c muted">1 h ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #579bfc; color: var(--on-light)">NS</span><span><b>Noor Saleh</b> <span class="chip chip-brand" style="height: 20px">Owner</span><br><span class="small muted">noor.saleh@haldenrowe.example</span></span></span></td><td>Admin</td><td class="muted">IT &amp; Systems</td><td class="p0"><span class="lbl lbl-full l-green">Active</span></td><td class="c">0</td><td class="c muted">3 h ago</td></tr>
+<tr><td style="padding: 8px"><span style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="background: #c4c4c4; color: var(--on-light)">PV</span><span><b>Pieter Vos</b><br><span class="small muted">pieter.vos@haldenrowe.example</span></span></span></td><td>Coordinator</td><td class="muted">Disruption Desk · Antwerp</td><td class="p0"><span class="lbl lbl-full l-grey">Invited</span></td><td class="c">0</td><td class="c muted">—</td></tr>
+</tbody></table></div>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

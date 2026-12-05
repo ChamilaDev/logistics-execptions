@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — General — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1100px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="settings" hint-size="248px,1044px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<dc-import name="SettingsNav" active="workspace" theme="{{themeName}}" hint-size="232px,420px"></dc-import>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 20px">
+<div><h1>General</h1><p class="muted small" style="margin-top: 2px">Your workspace name, brand and the region every time, cost and report uses.</p></div>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h3>Identity</h3>
+<div style="display: flex; gap: 16px; align-items: center">
+<span class="avatar" style="background: #181b34; width: 56px; height: 56px; border-radius: 12px; font: 700 16px Poppins, sans-serif">H&amp;R</span>
+<div><p style="font-weight: 600">Logo</p><p class="small muted">Shown in the top bar and in account emails. PNG or SVG, at least 256 px.</p></div>
+<button class="btn btn-secondary" style="margin-left: auto">Upload new</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div><label class="fl" for="wn">Workspace name</label><input id="wn" class="input" value="Halden &amp; Rowe Freight"></div>
+<div><label class="fl" for="wd">Email domain</label><input id="wd" class="input" value="haldenrowe.example"><p class="small muted" style="margin-top: 4px">Anyone with this domain can ask to join.</p></div>
+</div>
+<div>
+<p class="fl">Accent colour for account emails</p>
+<div style="display: flex; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #181b34; outline: 2px solid var(--primary); outline-offset: 2px" aria-label="Navy, selected"></span>
+<span style="width: 28px; height: 28px; border-radius: 50%; background: #6161ff"></span><span style="width: 28px; height: 28px; border-radius: 50%; background: #0073ea"></span><span style="width: 28px; height: 28px; border-radius: 50%; background: #00854d"></span><span style="width: 28px; height: 28px; border-radius: 50%; background: #df2f4a"></span><span style="width: 28px; height: 28px; border-radius: 50%; background: #fdab3d"></span>
+</div>
+</div>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h3>Region</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div><label class="fl" for="tz">Time zone</label><select id="tz" class="input"><option>Central European Time — Amsterdam</option></select><p class="small muted" style="margin-top: 4px">It’s 14:20 there now.</p></div>
+<div><label class="fl" for="cur">Currency</label><select id="cur" class="input"><option>EUR — Euro</option></select></div>
+<div><label class="fl" for="un">Units</label><select id="un" class="input"><option>Metric · kg, km, °C</option></select></div>
+<div><label class="fl" for="wk">Week starts on</label><select id="wk" class="input"><option>Monday</option></select></div>
+</div>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h3>Desk hours</h3>
+<p class="small muted">Outside these hours, critical incidents go to the on-call person instead of the whole team.</p>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<div class="seg"><span class="on">Mon</span><span class="on">Tue</span><span class="on">Wed</span><span class="on">Thu</span><span class="on">Fri</span><span>Sat</span><span>Sun</span></div>
+<input class="input" aria-label="Opens at" value="06:00" style="width: 100px"><span class="muted">to</span><input class="input" aria-label="Closes at" value="22:00" style="width: 100px">
+</div>
+</section>
+<section class="card" style="padding: 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<div style="flex: 1 1 360px"><h3>Demo data</h3><p class="small muted" style="margin-top: 2px">This workspace runs on sample data. Resetting brings back the 3 December scenario at 14:20.</p></div>
+<button class="btn btn-secondary">Reset demo</button>
+</section>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button class="btn btn-tertiary">Discard</button><button class="btn btn-primary">Save changes</button></div>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

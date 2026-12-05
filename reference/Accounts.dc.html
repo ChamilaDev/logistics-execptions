@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accounts — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1000px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="accounts" hint-size="248px,944px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div><div style="display: flex; align-items: center; gap: 10px"><h1>Accounts</h1><span class="chip">24 accounts</span></div><p class="muted small" style="margin-top: 2px">6 accounts are affected by open incidents. Accounts at risk are shown first.</p></div>
+<div style="display: flex; gap: 8px"><div class="seg"><span class="on">Cards</span><span>Table</span></div><button class="btn btn-primary">Add account</button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span class="chip chip-primary" style="height: 32px; padding: 0 12px">All · 24</span><span class="chip" style="height: 32px; padding: 0 12px">At risk · 2</span><span class="chip" style="height: 32px; padding: 0 12px">Watch · 3</span><span class="chip" style="height: 32px; padding: 0 12px">Healthy · 19</span>
+<span style="flex: 1"></span><button class="btn btn-tertiary">Tier</button><button class="btn btn-tertiary">Account manager</button><button class="btn btn-tertiary">Sort: Health</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #784bd1; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">VP</span><div style="flex: 1; min-width: 0"><a href="Account.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Velora Pharma</a><p class="small muted">Pharmaceuticals · Basel, CH</p></div><span class="lbl l-red" style="height: 24px">At risk</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">42</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">3</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">97.1%</p></div>
+</div>
+<div class="bar"><span style="width: 97%; background: var(--green)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip chip-brand">Key account</span><span class="muted">Elise Martin · €86k exposed</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #037f4c; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">TF</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Tavira Foods</a><p class="small muted">Chilled food · Lisbon, PT</p></div><span class="lbl l-red" style="height: 24px">At risk</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">37</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">2</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">94.8%</p></div>
+</div>
+<div class="bar"><span style="width: 94%; background: var(--orange)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip chip-brand">Key account</span><span class="muted">Elise Martin · €41k exposed</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #0073ea; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">OE</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Okami Electronics</a><p class="small muted">Consumer electronics · Osaka, JP</p></div><span class="lbl l-orange" style="height: 24px">Watch</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">58</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">2</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">95.6%</p></div>
+</div>
+<div class="bar"><span style="width: 95%; background: var(--orange)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip chip-primary">Priority</span><span class="muted">Rui Tanaka · €122k exposed</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #ff642e; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">BA</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Brightfold Apparel</a><p class="small muted">Fashion · Manchester, UK</p></div><span class="lbl l-orange" style="height: 24px">Watch</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">31</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">1</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">93.9%</p></div>
+</div>
+<div class="bar"><span style="width: 93%; background: var(--orange)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip chip-primary">Priority</span><span class="muted">Rui Tanaka · Last update 26 h ago</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #e2445c; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">KM</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Kestrel Medical</a><p class="small muted">Medical devices · Leiden, NL</p></div><span class="lbl l-orange" style="height: 24px">Watch</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">19</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">1</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">98.2%</p></div>
+</div>
+<div class="bar"><span style="width: 98%; background: var(--green)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip chip-brand">Key account</span><span class="muted">Elise Martin · €30k exposed</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #00a9ff; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">NT</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Nordwind Turbine Parts</a><p class="small muted">Energy · Aarhus, DK</p></div><span class="lbl l-green" style="height: 24px">Healthy</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">24</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">1</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">96.4%</p></div>
+</div>
+<div class="bar"><span style="width: 96%; background: var(--green)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip ">Standard</span><span class="muted">Sam Okoro · Rail strike, recovering</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #9d50dd; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">PA</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Polaris Auto Parts</a><p class="small muted">Automotive · Stuttgart, DE</p></div><span class="lbl l-green" style="height: 24px">Healthy</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">66</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">1</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">96.9%</p></div>
+</div>
+<div class="bar"><span style="width: 97%; background: var(--green)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip chip-primary">Priority</span><span class="muted">Sam Okoro · On plan</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #cab641; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">CL</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Casa Lumen Furniture</a><p class="small muted">Home · Milan, IT</p></div><span class="lbl l-green" style="height: 24px">Healthy</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">27</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">2</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">95.1%</p></div>
+</div>
+<div class="bar"><span style="width: 95%; background: var(--orange)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip ">Standard</span><span class="muted">Sam Okoro · On plan</span></div>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><span class="avatar" style="background: #00c875; width: 40px; height: 40px; border-radius: 12px; font-size: 13px">GG</span><div style="flex: 1; min-width: 0"><a href="Accounts.dc.html" style="color: var(--text); font: 600 16px/22px Poppins, sans-serif">Greenleaf Grocers</a><p class="small muted">Retail · Lyon, FR</p></div><span class="lbl l-green" style="height: 24px">Healthy</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Moving</p><p style="font-weight: 600">48</p></div><div><p class="small muted">Incidents</p><p style="font-weight: 600">1</p></div><div><p class="small muted">On time · 30 d</p><p style="font-weight: 600">97.8%</p></div>
+</div>
+<div class="bar"><span style="width: 98%; background: var(--green)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="chip ">Standard</span><span class="muted">Rui Tanaka · On plan</span></div>
+</article>
+</div>
+<p class="small muted" style="text-align: center">Showing 9 of 24 · <a href="Accounts.dc.html">Show all</a></p>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

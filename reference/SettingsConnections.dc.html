@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Connections — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1050px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="settings" hint-size="248px,994px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<dc-import name="SettingsNav" active="connections" theme="{{themeName}}" hint-size="232px,420px"></dc-import>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h1>Connections</h1><p class="muted small" style="margin-top: 2px">The feeds Driftwatch watches, and the systems it reads shipments and accounts from.</p></div><button class="btn btn-primary">Add connection</button></div>
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<article class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span class="avatar" style="background: #0073ea; border-radius: 12px; width: 36px; height: 36px">TMS</span><span class="lbl l-green" style="height: 22px; font-size: 12px">Connected</span></div><div><p style="font-weight: 600">Harbor TMS</p><p class="small muted">1,286 shipments · synced 4 min ago</p></div><button class="btn btn-secondary" style="height: 28px; align-self: flex-start">Sync now</button></article>
+<article class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span class="avatar" style="background: #784bd1; border-radius: 12px; width: 36px; height: 36px">ERP</span><span class="lbl l-green" style="height: 22px; font-size: 12px">Connected</span></div><div><p style="font-weight: 600">Ledgerline ERP</p><p class="small muted">24 accounts · 3,180 orders · 18 min ago</p></div><button class="btn btn-secondary" style="height: 28px; align-self: flex-start">Sync now</button></article>
+<article class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; align-items: center"><span class="avatar" style="background: #00a9ff; border-radius: 12px; width: 36px; height: 36px">CRM</span><span class="lbl l-orange" style="height: 22px; font-size: 12px">Needs sign-in</span></div><div><p style="font-weight: 600">Pipeworks CRM</p><p class="small muted">71 contacts · token expired yesterday</p></div><button class="btn btn-primary" style="height: 28px; align-self: flex-start">Reconnect</button></article>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h3>Carrier, terminal and sensor feeds</h3>
+<table class="grid">
+<thead><tr><th style="text-align: left">Feed</th><th>Type</th><th>Updates</th><th>Last message</th><th style="width: 130px">Health</th></tr></thead>
+<tbody>
+<tr><td><b>Nordline</b> <span class="small muted">· ocean carrier</span></td><td class="c">API</td><td class="c">every 15 min</td><td class="c">2 min ago</td><td class="p0"><span class="lbl lbl-full l-green">Healthy</span></td></tr>
+<tr><td><b>Orient Star Lines</b> <span class="small muted">· ocean carrier</span></td><td class="c">EDI 315</td><td class="c">every 60 min</td><td class="c">38 min ago</td><td class="p0"><span class="lbl lbl-full l-green">Healthy</span></td></tr>
+<tr><td><b>ECT Delta terminal</b> <span class="small muted">· Rotterdam</span></td><td class="c">API</td><td class="c">live</td><td class="c">just now</td><td class="p0"><span class="lbl lbl-full l-green">Healthy</span></td></tr>
+<tr><td><b>Felixstowe port community</b></td><td class="c">API</td><td class="c">every 10 min</td><td class="c">1 h 05 m ago</td><td class="p0"><span class="lbl lbl-full l-orange">Slow</span></td></tr>
+<tr><td><b>Rhein Kühltrans</b> <span class="small muted">· road, reefer</span></td><td class="c">Telematics</td><td class="c">every 5 min</td><td class="c">3 min ago</td><td class="p0"><span class="lbl lbl-full l-green">Healthy</span></td></tr>
+<tr><td><b>PolRail Intermodal</b> <span class="small muted">· rail</span></td><td class="c">EDI 214</td><td class="c">every 2 h</td><td class="c">7 h ago</td><td class="p0"><span class="lbl lbl-full l-red">Down</span></td></tr>
+<tr><td><b>ColdTrace loggers</b> <span class="small muted">· 412 sensors</span></td><td class="c">IoT</td><td class="c">every 2 min</td><td class="c">just now</td><td class="p0"><span class="lbl lbl-full l-green">Healthy</span></td></tr>
+</tbody></table>
+</section>
+<section class="card" style="padding: 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<div style="flex: 1 1 360px"><h3>Developer access</h3><p class="small muted" style="margin-top: 2px">Webhooks and API keys for pushing incidents into your own tools.</p></div>
+<button class="btn btn-secondary">Manage keys</button>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

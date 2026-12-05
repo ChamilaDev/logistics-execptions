@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Detection rules — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1150px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="settings" hint-size="248px,1094px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<dc-import name="SettingsNav" active="rules" theme="{{themeName}}" hint-size="232px,420px"></dc-import>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap"><div><h1>Detection rules</h1><p class="muted small" style="margin-top: 2px">When Driftwatch should open an incident by itself, and how serious it starts.</p></div><button class="btn btn-primary">New rule</button></div>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<article class="card" style="padding: 16px 18px; display: flex; gap: 16px; align-items: center">
+<div style="flex: 1; font-size: 15px; line-height: 30px">When a reefer is <b>off power</b> for more than <span class="chip chip-primary" style="height: 26px; font-size: 14px">15 minutes</span> on <span class="chip chip-primary" style="height: 26px; font-size: 14px">pharma or food</span> cargo, open a <span class="lbl l-red" style="height: 26px">Critical</span> incident</div>
+<div style="text-align: right" class="small muted"><p>Fired 38× this month</p><p>Edited by Jonas Berg, today</p></div>
+<span class="toggle on" role="switch" aria-checked="true" aria-label="Rule on"></span>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; gap: 16px; align-items: center">
+<div style="flex: 1; font-size: 15px; line-height: 30px">When the new ETA is more than <span class="chip chip-primary" style="height: 26px; font-size: 14px">2 hours</span> past the delivery commitment, open a <span class="lbl l-orange" style="height: 26px">High</span> incident</div>
+<div style="text-align: right" class="small muted"><p>Fired 412× this month</p></div>
+<span class="toggle on" role="switch" aria-checked="true" aria-label="Rule on"></span>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; gap: 16px; align-items: center">
+<div style="flex: 1; font-size: 15px; line-height: 30px">When tracking goes silent for <span class="chip chip-primary" style="height: 26px; font-size: 14px">4 hours</span> on <span class="chip chip-primary" style="height: 26px; font-size: 14px">any mode</span>, open a <span class="lbl l-yellow" style="height: 26px">Medium</span> incident</div>
+<div style="text-align: right" class="small muted"><p>Fired 96× this month</p></div>
+<span class="toggle on" role="switch" aria-checked="true" aria-label="Rule on"></span>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; gap: 16px; align-items: center">
+<div style="flex: 1; font-size: 15px; line-height: 30px">When customs places a <b>hold</b> on a shipment for a <span class="chip chip-primary" style="height: 26px; font-size: 14px">key account</span>, open a <span class="lbl l-orange" style="height: 26px">High</span> incident</div>
+<div style="text-align: right" class="small muted"><p>Fired 21× this month</p></div>
+<span class="toggle on" role="switch" aria-checked="true" aria-label="Rule on"></span>
+</article>
+<article class="card" style="padding: 16px 18px; display: flex; gap: 16px; align-items: center; opacity: .7">
+<div style="flex: 1; font-size: 15px; line-height: 30px">When wind at a hub is forecast above <span class="chip chip-primary" style="height: 26px; font-size: 14px">60 km/h</span>, warn every shipment due there in <span class="chip chip-primary" style="height: 26px; font-size: 14px">24 hours</span></div>
+<div style="text-align: right" class="small muted"><p>Paused</p></div>
+<span class="toggle" role="switch" aria-checked="false" aria-label="Rule off"></span>
+</article>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h3>Severity raises</h3>
+<p class="small muted">Driftwatch bumps severity one level when any of these is true.</p>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked> The account is a key account</label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox" checked> The goods are worth more than <input class="input" aria-label="Value threshold" value="€50,000" style="width: 120px; height: 32px; margin-left: 6px"></label>
+<label style="display: flex; gap: 10px; align-items: center"><input type="checkbox"> The same lane had an incident in the last 7 days</label>
+</section>
+<section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h3>Spending limits</h3>
+<p class="small muted">Recovery costs above a person’s limit go to Decisions for approval.</p>
+<table class="grid">
+<thead><tr><th style="text-align: left">Role</th><th>Can approve up to</th></tr></thead>
+<tbody>
+<tr><td>Coordinator</td><td class="c">€1,000</td></tr>
+<tr><td>Disruption Lead</td><td class="c">€2,500</td></tr>
+<tr><td>Operations Manager</td><td class="c">€10,000</td></tr>
+<tr><td>Admin</td><td class="c">No limit</td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

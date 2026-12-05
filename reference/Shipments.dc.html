@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shipments — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1050px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="shipments" hint-size="248px,994px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px"><h1>Shipments</h1><span class="chip">1,286 moving</span></div>
+<div style="display: flex; gap: 8px"><button class="btn btn-secondary">Import from TMS</button><button class="btn btn-secondary">Export</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<div class="card" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center"><span>On track</span><span class="lbl l-green">1,104</span></div>
+<div class="card" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center"><span>At risk</span><span class="lbl l-orange">96</span></div>
+<div class="card" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center"><span>Delayed</span><span class="lbl l-red">58</span></div>
+<div class="card" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center"><span>Held</span><span class="lbl l-purple">19</span></div>
+<div class="card" style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center"><span>Tracking silent</span><span class="lbl l-grey">9</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<label style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: 10px; color: var(--text3); width: 260px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input aria-label="Search shipments" placeholder="Shipment, container, PO or BL" style="border: 0; outline: 0; background: transparent; font: 14px Figtree, sans-serif; color: var(--text); width: 100%"></label>
+<button class="btn btn-tertiary">Account</button><button class="btn btn-tertiary">Carrier</button><button class="btn btn-tertiary">Lane</button><button class="btn btn-tertiary">Arriving: next 48 h</button><button class="btn btn-tertiary">Group by: Mode</button>
+</div>
+<div class="scrollx" style="display: flex; flex-direction: column; gap: 24px">
+<div>
+<p class="group-title" style="color: var(--primary); margin-bottom: 8px">Ocean <span class="small muted" style="font-family: Figtree; font-weight: 400">612 shipments</span></p>
+<table class="grid" style="min-width: 1100px">
+<thead><tr><th style="text-align: left; border-left: 4px solid var(--primary)">Shipment</th><th>Account</th><th style="text-align: left">Lane</th><th>Carrier</th><th style="width: 220px">Journey</th><th style="width: 120px">Status</th><th>ETA</th><th>Incident</th></tr></thead>
+<tbody>
+<tr><td style="border-left: 4px solid var(--primary)"><b>HR-58214</b> <span class="small muted mono">MSKU 771204-3</span></td><td>Velora Pharma</td><td>Rotterdam → Basel</td><td class="c">Nordline</td><td><div class="bar"><span style="width: 72%; background: var(--red)"></span></div></td><td class="p0"><span class="lbl lbl-full l-red">Delayed</span></td><td class="c">4 Dec 04:50</td><td class="c"><a href="Incident.dc.html">INC-3112</a></td></tr>
+<tr><td style="border-left: 4px solid var(--primary)"><b>HR-58077</b> <span class="small muted mono">CMAU 554019-8</span></td><td>Okami Electronics</td><td>Shanghai → Antwerp</td><td class="c">Orient Star</td><td><div class="bar"><span style="width: 94%; background: var(--orange)"></span></div></td><td class="p0"><span class="lbl lbl-full l-orange">At risk</span></td><td class="c">5 Dec 11:00</td><td class="c"><a href="Incidents.dc.html">INC-3104</a></td></tr>
+<tr><td style="border-left: 4px solid var(--primary)"><b>HR-57990</b> <span class="small muted mono">HLXU 302877-1</span></td><td>Brightfold Apparel</td><td>Chittagong → Hamburg</td><td class="c">Baltic Crest</td><td><div class="bar"><span style="width: 100%; background: var(--purple)"></span></div></td><td class="p0"><span class="lbl lbl-full l-purple">Held</span></td><td class="c">— customs</td><td class="c"><a href="Incidents.dc.html">INC-3101</a></td></tr>
+<tr><td style="border-left: 4px solid var(--primary)"><b>HR-58226</b> <span class="small muted mono">TGHU 618830-5</span></td><td>Polaris Auto Parts</td><td>Busan → Rotterdam</td><td class="c">Orient Star</td><td><div class="bar"><span style="width: 41%; background: var(--green)"></span></div></td><td class="p0"><span class="lbl lbl-full l-green">On track</span></td><td class="c">19 Dec 07:00</td><td class="c muted">—</td></tr>
+</tbody></table>
+</div>
+<div>
+<p class="group-title" style="color: var(--green-strong); margin-bottom: 8px">Road <span class="small muted" style="font-family: Figtree; font-weight: 400">488 shipments</span></p>
+<table class="grid" style="min-width: 1100px">
+<thead><tr><th style="text-align: left; border-left: 4px solid var(--green)">Shipment</th><th>Account</th><th style="text-align: left">Lane</th><th>Carrier</th><th style="width: 220px">Journey</th><th style="width: 120px">Status</th><th>ETA</th><th>Incident</th></tr></thead>
+<tbody>
+<tr><td style="border-left: 4px solid var(--green)"><b>HR-58302</b> <span class="small muted mono">Trailer RK-2207</span></td><td>Velora Pharma</td><td>Rotterdam → Basel</td><td class="c">Rhein Kühltrans</td><td><div class="bar"><span style="width: 35%; background: var(--orange)"></span></div></td><td class="p0"><span class="lbl lbl-full l-orange">At risk</span></td><td class="c">5 Dec 07:30</td><td class="c muted">—</td></tr>
+<tr><td style="border-left: 4px solid var(--green)"><b>HR-57790</b> <span class="small muted mono">Trailer GF-0912</span></td><td>Greenleaf Grocers</td><td>Valencia → Lyon</td><td class="c">Iberia Frío</td><td><div class="bar"><span style="width: 66%; background: var(--grey)"></span></div></td><td class="p0"><span class="lbl lbl-full l-grey">Tracking silent</span></td><td class="c">3 Dec 22:00</td><td class="c"><a href="Incidents.dc.html">INC-3093</a></td></tr>
+<tr><td style="border-left: 4px solid var(--green)"><b>HR-58251</b> <span class="small muted mono">Trailer CL-4410</span></td><td>Casa Lumen Furniture</td><td>Milan → Munich</td><td class="c">Alpina Trasporti</td><td><div class="bar"><span style="width: 80%; background: var(--green)"></span></div></td><td class="p0"><span class="lbl lbl-full l-green">On track</span></td><td class="c">3 Dec 18:15</td><td class="c muted">—</td></tr>
+</tbody></table>
+</div>
+<div>
+<p class="group-title" style="color: var(--purple); margin-bottom: 8px">Air &amp; rail <span class="small muted" style="font-family: Figtree; font-weight: 400">186 shipments</span></p>
+<table class="grid" style="min-width: 1100px">
+<thead><tr><th style="text-align: left; border-left: 4px solid var(--purple)">Shipment</th><th>Account</th><th style="text-align: left">Lane</th><th>Carrier</th><th style="width: 220px">Journey</th><th style="width: 120px">Status</th><th>ETA</th><th>Incident</th></tr></thead>
+<tbody>
+<tr><td style="border-left: 4px solid var(--purple)"><b>HR-58140</b> <span class="small muted mono">AWB 176-55102284</span></td><td>Kestrel Medical</td><td>Singapore → Amsterdam</td><td class="c">SkyBridge Cargo</td><td><div class="bar"><span style="width: 52%; background: var(--green)"></span></div></td><td class="p0"><span class="lbl lbl-full l-green">On track</span></td><td class="c">4 Dec 06:40</td><td class="c muted">—</td></tr>
+<tr><td style="border-left: 4px solid var(--purple)"><b>HR-57901</b> <span class="small muted mono">Wagon 31 51 4950</span></td><td>Nordwind Turbine Parts</td><td>Gdańsk → Duisburg</td><td class="c">PolRail Intermodal</td><td><div class="bar"><span style="width: 18%; background: var(--red)"></span></div></td><td class="p0"><span class="lbl lbl-full l-red">Delayed</span></td><td class="c">6 Dec 14:00</td><td class="c"><a href="Incidents.dc.html">INC-3098</a></td></tr>
+</tbody></table>
+</div>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

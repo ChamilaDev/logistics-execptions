@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network map — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1000px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="network" hint-size="248px,944px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 0; position: relative; min-height: 944px; overflow: hidden; background: var(--raised)">
+<svg viewBox="0 0 1000 700" preserveAspectRatio="none" width="100%" height="100%" style="position: absolute; inset: 0" role="img" aria-label="Map of European hubs and the lanes between them; Felixstowe and Rotterdam are congested">
+<g stroke="var(--border)" stroke-width="1" opacity=".7"><path d="M0 100H1000M0 200H1000M0 300H1000M0 400H1000M0 500H1000M0 600H1000M100 0V700M200 0V700M300 0V700M400 0V700M500 0V700M600 0V700M700 0V700M800 0V700M900 0V700"/></g>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M380 300L450 500" stroke="var(--red)"/><path d="M300 280L380 300" stroke="var(--red)" stroke-dasharray="6 6"/>
+<path d="M380 300L500 220" stroke="var(--green)"/><path d="M500 220L690 200" stroke="var(--green)"/><path d="M690 200L440 340" stroke="var(--orange)"/>
+<path d="M360 340L440 340" stroke="var(--orange)"/><path d="M440 340L560 470" stroke="var(--green)"/><path d="M500 590L560 470" stroke="var(--green)"/>
+<path d="M190 680L370 560" stroke="var(--grey)" stroke-dasharray="4 6"/><path d="M370 560L450 500" stroke="var(--green)"/><path d="M560 470L730 500" stroke="var(--green)"/>
+</g>
+</svg>
+
+<div style="position: absolute; left: 30%; top: 40%"><span class="lbl l-red" style="border-radius: 12px; height: 24px; font-size: 12px">Felixstowe · 7</span></div>
+<div style="position: absolute; left: 38%; top: 43.5%"><span class="lbl l-red" style="border-radius: 12px; height: 24px; font-size: 12px; outline: 3px solid var(--primary); outline-offset: 2px">Rotterdam · 5</span></div>
+<div style="position: absolute; left: 33%; top: 49%"><span class="lbl l-orange" style="border-radius: 12px; height: 24px; font-size: 12px">Antwerp · 4</span></div>
+<div style="position: absolute; left: 50%; top: 31%"><span class="lbl l-green" style="border-radius: 12px; height: 24px; font-size: 12px">Hamburg · 2</span></div>
+<div style="position: absolute; left: 68%; top: 28%"><span class="lbl l-orange" style="border-radius: 12px; height: 24px; font-size: 12px">Gdańsk · 1</span></div>
+<div style="position: absolute; left: 44%; top: 48.5%"><span class="chip" style="background: var(--panel); border: 1px solid var(--border)">Duisburg</span></div>
+<div style="position: absolute; left: 45%; top: 71%"><span class="chip" style="background: var(--panel); border: 1px solid var(--border)">Basel</span></div>
+<div style="position: absolute; left: 55%; top: 67%"><span class="chip" style="background: var(--panel); border: 1px solid var(--border)">Munich</span></div>
+<div style="position: absolute; left: 50%; top: 84%"><span class="chip" style="background: var(--panel); border: 1px solid var(--border)">Milan</span></div>
+<div style="position: absolute; left: 36%; top: 80%"><span class="chip" style="background: var(--panel); border: 1px solid var(--border)">Lyon</span></div>
+<div style="position: absolute; left: 72%; top: 71%"><span class="chip" style="background: var(--panel); border: 1px solid var(--border)">Budapest</span></div>
+
+<section class="card" style="position: absolute; left: 20px; top: 20px; width: 320px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2>Network</h2><span class="chip">14 hubs</span></div>
+<div class="seg" style="align-self: flex-start"><span class="on">Hubs</span><span>Lanes</span><span>Vessels</span></div>
+<label style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: 10px; color: var(--text3)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input aria-label="Find a hub" placeholder="Find a hub or lane" style="border: 0; outline: 0; background: transparent; font: 14px Figtree, sans-serif; color: var(--text); width: 100%"></label>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border)"><span><b>Felixstowe</b><br><span class="small muted">Dwell +9 h · berth queue 11</span></span><span class="lbl l-red" style="height: 24px">Congested</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 6px; margin: 0 -6px; border-bottom: 1px solid var(--border); background: var(--primary-sel); border-radius: 10px"><span><b>Rotterdam Maasvlakte</b><br><span class="small muted">Dwell +6 h · power fault K7</span></span><span class="lbl l-red" style="height: 24px">Congested</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border)"><span><b>Antwerp Gateway</b><br><span class="small muted">Dwell +3 h</span></span><span class="lbl l-orange" style="height: 24px">Slow</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border)"><span><b>Gdańsk DCT</b><br><span class="small muted">Rail strike from 06:00</span></span><span class="lbl l-orange" style="height: 24px">Slow</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0"><span><b>Hamburg CTA</b><br><span class="small muted">Normal</span></span><span class="lbl l-green" style="height: 24px">Flowing</span></li>
+</ul>
+</section>
+
+<section class="card" style="position: absolute; right: 20px; top: 20px; width: 340px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start"><div><h3>Rotterdam Maasvlakte</h3><p class="small muted">ECT Delta · Euromax · RWG</p></div><button class="icon-btn" aria-label="Close hub details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div class="card-raised" style="padding: 8px 10px"><p class="small muted">On site</p><p style="font-weight: 600">214</p></div>
+<div class="card-raised" style="padding: 8px 10px"><p class="small muted">Incidents</p><p style="font-weight: 600; color: var(--red-strong)">5</p></div>
+<div class="card-raised" style="padding: 8px 10px"><p class="small muted">Dwell</p><p style="font-weight: 600">+6 h</p></div>
+</div>
+<p class="small"><b>Storm Elin:</b> wind limits stopped cranes 02:00–07:30. Shore power fault on block K7 since 13:47.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px" class="small">
+<li style="display: flex; justify-content: space-between"><a href="Incident.dc.html">INC-3112 · reefer power loss</a><span class="lbl l-red" style="height: 20px; font-size: 11px">Critical</span></li>
+<li style="display: flex; justify-content: space-between"><span>INC-3097 · chassis shortage</span><span class="lbl l-orange" style="height: 20px; font-size: 11px">High</span></li>
+<li style="display: flex; justify-content: space-between"><span>INC-3088 · berth delay</span><span class="lbl l-yellow" style="height: 20px; font-size: 11px">Medium</span></li>
+</ul>
+<button class="btn btn-primary" style="justify-content: center">Open hub incidents</button>
+</section>
+
+<div class="card" style="position: absolute; left: 20px; bottom: 20px; padding: 10px 14px; display: flex; gap: 16px; flex-wrap: wrap; box-shadow: var(--shadow)" >
+<span class="small" style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--green)"></span>Flowing</span>
+<span class="small" style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--orange)"></span>Slow</span>
+<span class="small" style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--red)"></span>Congested</span>
+<span class="small" style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--grey)"></span>No signal</span>
+<span class="small muted">Asia inbound: 38 vessels · next arrival MV Orient Pearl, 4 Dec</span>
+</div>
+<div style="position: absolute; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 4px">
+<button class="icon-btn" aria-label="Zoom in" style="background: var(--panel); border: 1px solid var(--border)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+<button class="icon-btn" aria-label="Zoom out" style="background: var(--panel); border: 1px solid var(--border)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

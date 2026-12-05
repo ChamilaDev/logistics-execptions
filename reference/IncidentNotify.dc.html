@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Message account — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1240px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="incidents" hint-size="248px,1184px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<dc-import name="IncidentHeader" tab="notify" theme="{{themeName}}" hint-size="100%,300px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section class="card" style="flex: 1 1 520px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2>Message Velora Pharma</h2><div class="seg"><span class="on">Email</span><span>Customer portal</span><span>WhatsApp</span></div></div>
+<div>
+<p class="fl">To</p>
+<div class="input" style="display: flex; align-items: center; gap: 6px; height: auto; min-height: 40px; padding: 6px 8px; flex-wrap: wrap">
+<span class="chip chip-primary">Dr. Hanna Keller</span><span class="chip">cc Elise Martin (account manager)</span><span class="small muted">Add people…</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div><label class="fl" for="tpl">Template</label><select id="tpl" class="input"><option>Delay with recovery plan</option></select></div>
+<div><label class="fl" for="neta">New delivery estimate</label><input id="neta" class="input" value="4 Dec 2026, 04:50 CET"></div>
+</div>
+<div><label class="fl" for="subj">Subject</label><input id="subj" class="input" value="HR-58214 vaccines to Basel: temperature alarm handled, delivery on time"></div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px"><label class="fl" for="msg" style="margin: 0">Message</label><button class="btn btn-tertiary" style="height: 28px; color: var(--text)"><span class="dot" style="background: var(--brand)"></span>Rewrite with Driftwatch</button></div>
+<textarea id="msg" class="input" rows="11">Dear Dr. Keller,
+
+At 13:47 today a power fault at the ECT Delta terminal cut shore power to your container MSKU 771204-3. The cargo temperature rose to 8.6 °C for about 25 minutes while the unit ran on battery.
+
+A mobile generator has been connected and the temperature is coming back into range. This used about 1 h 15 m of the 6-hour stability allowance. A full temperature log will follow with the delivery.
+
+Delivery to Basel DC is still expected at 04:50 tomorrow, ahead of the 06:00 slot.
+
+Kind regards,
+Anika de Vries
+Halden &amp; Rowe Freight · Disruption Desk</textarea>
+<p class="small muted" style="text-align: right; margin-top: 4px">612 characters</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked> Attach the temperature log (PDF)</label>
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" checked> Include a live tracking link</label>
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox"> Ask the account to confirm they received it</label>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); padding-top: 16px">
+<button class="btn btn-tertiary">Save draft</button>
+<button class="btn btn-secondary">Schedule</button>
+<button class="btn btn-primary">Send to Velora Pharma</button>
+</div>
+</section>
+
+<aside style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p class="small muted" style="font-weight: 600">Preview · how Velora Pharma will see it</p>
+<div class="card" style="overflow: hidden">
+<div style="background: #181b34; color: #fff; padding: 16px 20px; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 6px; background: #ffffff; color: #181b34; font: 700 12px/28px Poppins, sans-serif; text-align: center">H&amp;R</span><span style="font: 600 14px Poppins, sans-serif">Halden &amp; Rowe Freight</span></div>
+<div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-weight: 600">HR-58214 vaccines to Basel: temperature alarm handled, delivery on time</p>
+<div class="card-raised" style="padding: 12px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div><p class="small muted">Status</p><p class="small" style="font-weight: 600; color: var(--green-strong)">On time</p></div>
+<div><p class="small muted">Delivery estimate</p><p class="small" style="font-weight: 600">4 Dec, 04:50</p></div>
+<div><p class="small muted">Temperature now</p><p class="small" style="font-weight: 600">7.9 °C, falling</p></div>
+<div><p class="small muted">Container</p><p class="small mono">MSKU 771204-3</p></div>
+</div>
+<p class="small muted">Dear Dr. Keller, at 13:47 today a power fault at the ECT Delta terminal cut shore power to your container…</p>
+<span class="btn btn-primary" style="align-self: flex-start">Track shipment</span>
+</div>
+</div>
+<div class="card" style="padding: 16px 18px">
+<h3>Earlier messages</h3>
+<p class="small muted" style="margin-top: 6px">Nothing sent to Velora Pharma about this incident yet. Their contract asks for an update within 1 hour of a cold-chain alarm: <b style="color: var(--red-strong)">32 minutes left</b>.</p>
+</div>
+</aside>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

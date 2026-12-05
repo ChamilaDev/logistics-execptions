@@ -1,0 +1,232 @@
+/* Driftwatch theme for Tailwind v4 + shadcn/ui.
+   Copy to src/index.css. Light is the default; the .dark class on <html> switches every token.
+   Based on monday.com's Vibe palette, softened and rounded. */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;                 /* 16px cards; see @theme for the scale */
+
+  /* surfaces */
+  --background: #f3f5fa;          /* app background behind the panel */
+  --foreground: #323338;
+  --panel: #ffffff;               /* main working panel */
+  --card: #ffffff;
+  --card-foreground: #323338;
+  --popover: #ffffff;
+  --popover-foreground: #323338;
+  --raised: #f6f7fb;              /* table headers, inner boxes */
+  --hover: #eef0f6;
+
+  /* brand + actions */
+  --primary: #0073ea;             /* Vibe blue: primary buttons, links, focus */
+  --primary-hover: #0060b9;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e5f0ff;        /* selected nav item, chips */
+  --primary-text: #0060b9;        /* links and selected text */
+  --brand: #6161ff;               /* logo, AI features */
+  --brand-soft: #eeeeff;
+
+  /* shadcn roles */
+  --secondary: #ffffff;
+  --secondary-foreground: #323338;
+  --muted: #f6f7fb;
+  --muted-foreground: #676879;
+  --accent: #eef0f6;
+  --accent-foreground: #323338;
+  --destructive: #df2f4a;
+  --destructive-foreground: #ffffff;
+  --border: #e4e7ef;              /* card and table borders */
+  --input: #d5d9e5;               /* input + secondary button borders */
+  --ring: #0073ea;
+
+  /* emphasis text (KPIs, breach timers) */
+  --danger-text: #c61111;
+  --success-text: #00854d;
+
+  /* status pills: soft background + strong text */
+  --status-red-bg: #fbe4e8;    --status-red: #c61111;
+  --status-orange-bg: #fff0d9; --status-orange: #a35200;
+  --status-yellow-bg: #fff6cc; --status-yellow: #7a5c00;
+  --status-green-bg: #ddf7ea;  --status-green: #00703f;
+  --status-blue-bg: #dcebff;   --status-blue: #0057b8;
+  --status-purple-bg: #ede4fb; --status-purple: #5e35b1;
+  --status-grey-bg: #ecedf2;   --status-grey: #4b4e63;
+
+  /* vivid colours for bars, dots and charts only */
+  --vivid-red: #df2f4a;
+  --vivid-orange: #fdab3d;
+  --vivid-yellow: #ffcb00;
+  --vivid-green: #00c875;
+  --vivid-blue: #579bfc;
+  --vivid-purple: #784bd1;
+  --vivid-grey: #c4c4c4;
+
+  --chart-1: #0073ea;
+  --chart-2: #6161ff;
+  --chart-3: #00c875;
+  --chart-4: #fdab3d;
+  --chart-5: #df2f4a;
+
+  /* sidebar (sits on --background, not on the panel) */
+  --sidebar: #f3f5fa;
+  --sidebar-foreground: #323338;
+  --sidebar-primary: #0073ea;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e5f0ff;
+  --sidebar-accent-foreground: #0060b9;
+  --sidebar-border: #e4e7ef;
+  --sidebar-ring: #0073ea;
+
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-card: 0 1px 3px rgb(16 24 40 / 0.06), 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-overlay: 0 20px 40px -8px rgb(16 24 40 / 0.18);
+  --scrim: rgb(30 34 60 / 0.45);
+}
+
+.dark {
+  --background: #13152b;
+  --foreground: #e1e3ea;
+  --panel: #1c1f38;
+  --card: #1c1f38;
+  --card-foreground: #e1e3ea;
+  --popover: #232744;
+  --popover-foreground: #e1e3ea;
+  --raised: #262a47;
+  --hover: #2e3253;
+
+  --primary: #0073ea;
+  --primary-hover: #1a85f5;
+  --primary-foreground: #ffffff;
+  --primary-soft: #1b3566;
+  --primary-text: #7cb4f5;
+  --brand: #6161ff;
+  --brand-soft: #2a2a5c;
+
+  --secondary: #1c1f38;
+  --secondary-foreground: #e1e3ea;
+  --muted: #262a47;
+  --muted-foreground: #a5a8b5;
+  --accent: #2e3253;
+  --accent-foreground: #e1e3ea;
+  --destructive: #df2f4a;
+  --destructive-foreground: #ffffff;
+  --border: #33375a;
+  --input: #4b4f73;
+  --ring: #3d95f5;
+
+  --danger-text: #ff8a9b;
+  --success-text: #4be0a0;
+
+  --status-red-bg: rgb(223 47 74 / 0.2);    --status-red: #ff8a9b;
+  --status-orange-bg: rgb(253 171 61 / 0.18); --status-orange: #ffc27a;
+  --status-yellow-bg: rgb(255 203 0 / 0.16); --status-yellow: #ffdd66;
+  --status-green-bg: rgb(0 200 117 / 0.16);  --status-green: #4be0a0;
+  --status-blue-bg: rgb(87 155 252 / 0.18);  --status-blue: #8dbbff;
+  --status-purple-bg: rgb(162 93 220 / 0.22); --status-purple: #c9a2f2;
+  --status-grey-bg: rgb(195 198 212 / 0.14); --status-grey: #c3c6d4;
+
+  --sidebar: #13152b;
+  --sidebar-foreground: #e1e3ea;
+  --sidebar-primary: #0073ea;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b3566;
+  --sidebar-accent-foreground: #7cb4f5;
+  --sidebar-border: #33375a;
+  --sidebar-ring: #3d95f5;
+
+  --shadow-xs: none;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-overlay: 0 20px 40px -8px rgb(0 0 0 / 0.6);
+  --scrim: rgb(6 7 18 / 0.65);
+}
+
+@theme inline {
+  --font-sans: "Figtree", Roboto, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", Roboto, ui-sans-serif, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  --radius-sm: 0.5rem;   /* 8px  pills, small boxes */
+  --radius-md: 0.625rem; /* 10px buttons, inputs, icon buttons */
+  --radius-lg: 0.75rem;  /* 12px tables, inner boxes */
+  --radius-xl: 1rem;     /* 16px cards */
+  --radius-2xl: 1.5rem;  /* 24px main panel corner */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-danger-text: var(--danger-text);
+  --color-success-text: var(--success-text);
+
+  --color-status-red: var(--status-red);       --color-status-red-bg: var(--status-red-bg);
+  --color-status-orange: var(--status-orange); --color-status-orange-bg: var(--status-orange-bg);
+  --color-status-yellow: var(--status-yellow); --color-status-yellow-bg: var(--status-yellow-bg);
+  --color-status-green: var(--status-green);   --color-status-green-bg: var(--status-green-bg);
+  --color-status-blue: var(--status-blue);     --color-status-blue-bg: var(--status-blue-bg);
+  --color-status-purple: var(--status-purple); --color-status-purple-bg: var(--status-purple-bg);
+  --color-status-grey: var(--status-grey);     --color-status-grey-bg: var(--status-grey-bg);
+
+  --color-vivid-red: var(--vivid-red);
+  --color-vivid-orange: var(--vivid-orange);
+  --color-vivid-yellow: var(--vivid-yellow);
+  --color-vivid-green: var(--vivid-green);
+  --color-vivid-blue: var(--vivid-blue);
+  --color-vivid-purple: var(--vivid-purple);
+  --color-vivid-grey: var(--vivid-grey);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-card: var(--shadow-card);
+  --shadow-overlay: var(--shadow-overlay);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-background text-foreground font-sans text-sm; }
+  h1, h2, h3, h4 { @apply font-heading tracking-[-0.01em] text-foreground; }
+  h1 { @apply text-[28px] leading-9 font-semibold; }
+  h2 { @apply text-xl leading-7 font-semibold; }
+  h3 { @apply text-base leading-6 font-semibold; }
+}

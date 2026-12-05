@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1100px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="insights" hint-size="248px,1044px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div><h1>Insights</h1><p class="muted small" style="margin-top: 2px">How disruptions are trending, what they cost and where they start. Data up to yesterday; today’s live numbers are on Pulse.</p></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><div class="seg"><span>7 days</span><span class="on">30 days</span><span>Quarter</span></div><button class="btn btn-tertiary">Hub</button><button class="btn btn-tertiary">Account</button><button class="btn btn-secondary">Export CSV</button><button class="btn btn-primary">Schedule report</button></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="card" style="padding: 16px 18px"><p class="small muted">Incidents</p><p style="font: 600 30px/38px Poppins, sans-serif">812</p><p class="small" style="color: var(--red-strong); font-weight: 600">+14% vs. previous 30 days</p></div>
+<div class="card" style="padding: 16px 18px"><p class="small muted">Median time to fix</p><p style="font: 600 30px/38px Poppins, sans-serif">6 h 40 m</p><p class="small" style="color: var(--green-strong); font-weight: 600">−52 min</p></div>
+<div class="card" style="padding: 16px 18px"><p class="small muted">Commitments kept</p><p style="font: 600 30px/38px Poppins, sans-serif">96.3%</p><p class="small muted">of 9,420 deliveries</p></div>
+<div class="card" style="padding: 16px 18px"><p class="small muted">Recovery spend</p><p style="font: 600 30px/38px Poppins, sans-serif">€71,900</p><p class="small muted">€88 per incident</p></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<section class="card" style="padding: 16px 18px; grid-column: span 2">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3>Incidents per day</h3><span class="small muted" style="display: flex; gap: 12px"><span style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--primary)"></span>Earlier</span><span style="display: flex; gap: 6px; align-items: center"><span class="dot" style="background: var(--brand)"></span>Storm Elin week</span></span></div>
+<div style="display: flex; align-items: flex-end; gap: 4px; height: 200px; margin-top: 16px; border-bottom: 1px solid var(--border)" role="img" aria-label="Daily incidents rose from around 20 to a peak of 44 during the Storm Elin week">
+<span style="flex: 1; height: 41%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 50%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 43%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 57%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 48%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 32%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 27%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 55%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 61%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 52%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 59%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 68%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 39%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 34%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 64%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 70%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 66%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 77%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 86%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 45%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 41%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 75%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 82%; background: var(--primary); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 93%; background: var(--brand); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 100%; background: var(--brand); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 89%; background: var(--brand); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 57%; background: var(--brand); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 50%; background: var(--brand); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 84%; background: var(--brand); border-radius: 3px 3px 0 0"></span>
+<span style="flex: 1; height: 95%; background: var(--brand); border-radius: 3px 3px 0 0"></span></div>
+<div style="display: flex; justify-content: space-between; margin-top: 6px" class="small muted"><span>3 Nov</span><span>17 Nov</span><span>2 Dec</span></div>
+</section>
+<section class="card" style="padding: 16px 18px">
+<h3>Where incidents start</h3>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px" class="small">
+<div><div style="display: flex; justify-content: space-between"><span>Felixstowe</span><b>184</b></div><div class="bar" style="margin-top: 4px"><span style="width: 100%; background: var(--red)"></span></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Rotterdam</span><b>161</b></div><div class="bar" style="margin-top: 4px"><span style="width: 87%; background: var(--orange)"></span></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Antwerp</span><b>122</b></div><div class="bar" style="margin-top: 4px"><span style="width: 66%; background: var(--orange)"></span></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Hamburg</span><b>96</b></div><div class="bar" style="margin-top: 4px"><span style="width: 52%; background: var(--primary)"></span></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>On the road</span><b>142</b></div><div class="bar" style="margin-top: 4px"><span style="width: 77%; background: var(--primary)"></span></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Other hubs</span><b>107</b></div><div class="bar" style="margin-top: 4px"><span style="width: 58%; background: var(--primary)"></span></div></div>
+</div>
+</section>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<section class="card" style="padding: 16px 18px">
+<h3>Time to fix, by severity</h3>
+<table class="grid" style="margin-top: 12px">
+<thead><tr><th style="text-align: left">Severity</th><th>Incidents</th><th>Median</th><th>Within target</th></tr></thead>
+<tbody>
+<tr><td><span class="lbl l-red" style="height: 22px">Critical</span></td><td class="c">38</td><td class="c">2 h 50 m</td><td class="c">89%</td></tr>
+<tr><td><span class="lbl l-orange" style="height: 22px">High</span></td><td class="c">214</td><td class="c">5 h 30 m</td><td class="c">92%</td></tr>
+<tr><td><span class="lbl l-yellow" style="height: 22px">Medium</span></td><td class="c">371</td><td class="c">7 h 10 m</td><td class="c">95%</td></tr>
+<tr><td><span class="lbl l-grey" style="height: 22px">Low</span></td><td class="c">189</td><td class="c">11 h 05 m</td><td class="c">97%</td></tr>
+</tbody></table>
+</section>
+<section class="card" style="padding: 16px 18px">
+<h3>Accounts hit hardest</h3>
+<table class="grid" style="margin-top: 12px">
+<thead><tr><th style="text-align: left">Account</th><th>Incidents</th><th>Kept</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Okami Electronics</td><td class="c">64</td><td class="c">95.6%</td><td class="c">€3,500</td></tr>
+<tr><td>Tavira Foods</td><td class="c">58</td><td class="c">94.8%</td><td class="c">€2,000</td></tr>
+<tr><td>Brightfold Apparel</td><td class="c">51</td><td class="c">93.9%</td><td class="c">€1,500</td></tr>
+<tr><td>Velora Pharma</td><td class="c">33</td><td class="c">97.1%</td><td class="c">€1,000</td></tr>
+</tbody></table>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

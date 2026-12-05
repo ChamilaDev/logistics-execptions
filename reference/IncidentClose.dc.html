@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close-out — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1180px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="incidents" hint-size="248px,1124px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<dc-import name="IncidentHeader" tab="close" theme="{{themeName}}" hint-size="100%,300px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section class="card" style="flex: 1 1 560px; min-width: 0; padding: 20px; display: flex; flex-direction: column; gap: 20px">
+<div><h2>Close out INC-3112</h2><p class="small muted" style="margin-top: 2px">What you record here feeds Insights and the account’s monthly report. It can be reopened for 7 days.</p></div>
+<div>
+<p class="fl">Root cause</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip" style="height: 32px; padding: 0 12px; border: 2px solid var(--primary); background: var(--primary-sel); color: var(--primary-text)">Terminal power fault</span>
+<span class="chip" style="height: 32px; padding: 0 12px; border: 1px solid var(--border); background: transparent">Reefer unit failure</span>
+<span class="chip" style="height: 32px; padding: 0 12px; border: 1px solid var(--border); background: transparent">Weather</span>
+<span class="chip" style="height: 32px; padding: 0 12px; border: 1px solid var(--border); background: transparent">Handling error</span>
+<span class="chip" style="height: 32px; padding: 0 12px; border: 1px solid var(--border); background: transparent">Other…</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div><label class="fl" for="fix">What fixed it</label><select id="fix" class="input"><option>Playbook A · mobile genset, road as planned</option></select></div>
+<div><label class="fl" for="cost">Actual extra cost</label><input id="cost" class="input" value="€1,180"></div>
+</div>
+<div>
+<p class="fl">Outcome for the account</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<label class="card" style="padding: 12px; border: 2px solid var(--primary); background: var(--primary-sel); display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 8px; align-items: center; font-weight: 600"><input type="radio" name="o" checked> On time</span><span class="small muted">Delivered within the commitment</span></label>
+<label class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 8px; align-items: center; font-weight: 600"><input type="radio" name="o"> Late, no penalty</span><span class="small muted">Account accepted the delay</span></label>
+<label class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 8px; align-items: center; font-weight: 600"><input type="radio" name="o"> Late, with penalty</span><span class="small muted">Credit note or fee applies</span></label>
+<label class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 8px; align-items: center; font-weight: 600"><input type="radio" name="o"> Goods lost</span><span class="small muted">Rejected, damaged or spoiled</span></label>
+</div>
+</div>
+<div><label class="fl" for="learn">What should the team learn from this?</label><textarea id="learn" class="input" rows="3">Ask ECT Delta for a backup feeder on block K7 during storm weeks. Keep a genset on standby at Maasvlakte when pharma reefers are on plugs longer than 12 h.</textarea></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span>Create a follow-up task for Jonas Berg</span><span class="toggle on" role="switch" aria-checked="true" aria-label="Create follow-up task"></span></div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); padding-top: 16px">
+<button class="btn btn-tertiary">Save for later</button>
+<button class="btn btn-primary">Close incident</button>
+</div>
+</section>
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="card" style="padding: 16px 18px">
+<h3>Before you close</h3>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="width: 22px; height: 22px; background: var(--green-strong)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Velora Pharma updated at 14:52</li>
+<li style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="width: 22px; height: 22px; background: var(--green-strong)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Temperature log attached</li>
+<li style="display: flex; gap: 10px; align-items: center"><span class="avatar" style="width: 22px; height: 22px; background: var(--raised); border: 2px solid var(--orange)"></span>QA release from Velora <span class="chip" style="margin-left: auto">Waiting</span></li>
+</ul>
+</section>
+<section class="card" style="padding: 16px 18px; background: var(--raised); border-color: transparent">
+<p class="small muted" style="font-weight: 600">Summary that will be saved</p>
+<dl style="margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px" class="small">
+<dt class="muted">Cause</dt><dd style="margin: 0">Terminal power fault</dd>
+<dt class="muted">Fix</dt><dd style="margin: 0">Mobile genset, road as planned</dd>
+<dt class="muted">Outcome</dt><dd style="margin: 0; color: var(--green-strong); font-weight: 600">On time (1 h 10 m early)</dd>
+<dt class="muted">Cost</dt><dd style="margin: 0">€1,180</dd>
+<dt class="muted">Time to fix</dt><dd style="margin: 0">2 h 38 m</dd>
+<dt class="muted">Owner</dt><dd style="margin: 0">Anika de Vries</dd>
+</dl>
+</section>
+</aside>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

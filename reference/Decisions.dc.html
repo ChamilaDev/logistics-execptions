@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decisions — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1100px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="decisions" hint-size="248px,1044px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div><h1>Decisions</h1><p class="muted small" style="margin-top: 2px">Every recovery that changes cost or arrival time, from choosing a playbook to done.</p></div>
+<div style="display: flex; gap: 8px; align-items: center"><label class="small" style="display: flex; gap: 8px; align-items: center"><span class="toggle" role="switch" aria-checked="false" aria-label="Show only mine"></span>Only mine</label><div class="seg"><span class="on">Kanban</span><span>Table</span></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="card" style="padding: 12px 16px"><p class="small muted">Waiting for your approval</p><p style="font: 600 24px/32px Poppins, sans-serif; color: var(--purple)">1</p><p class="small muted">€3,950 · INC-3104</p></div>
+<div class="card" style="padding: 12px 16px"><p class="small muted">Committed this week</p><p style="font: 600 24px/32px Poppins, sans-serif">€18,420</p><div class="bar" style="margin-top: 6px"><span style="width: 62%; background: var(--primary)"></span></div><p class="small muted" style="margin-top: 4px">62% of €30,000 budget</p></div>
+<div class="card" style="padding: 12px 16px"><p class="small muted">Hours won back</p><p style="font: 600 24px/32px Poppins, sans-serif">146 h</p><p class="small muted">across 21 finished recoveries</p></div>
+<div class="card" style="padding: 12px 16px"><p class="small muted">Commitments saved</p><p style="font: 600 24px/32px Poppins, sans-serif; color: var(--green-strong)">17 of 21</p><p class="small muted">arrived inside the slot</p></div>
+</div>
+<div class="scrollx"><div style="display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; min-width: 1140px; align-items: start">
+<section style="background: var(--raised); border-radius: 12px; overflow: hidden"><div class="l-grey" style="padding: 10px 12px; display: flex; justify-content: space-between; font-weight: 600"><span>Choose a playbook</span><span>3</span></div><div style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3112</span><span class="lbl l-red" style="height: 20px; font-size: 11px; padding: 0 6px">Critical</span></div>
+<a href="IncidentPlaybooks.dc.html" style="color: var(--text); font-weight: 600">Reefer power loss</a>
+<p class="small muted">Velora Pharma · Maasvlakte</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>3 options ready</b><span style="color: var(--green-strong); font-weight: 600"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #0073ea; width: 24px; height: 24px; font-size: 10px; color: #fff">AV</span><span class="muted">Breach in 3 h 12 m</span></div>
+</article>
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3095</span><span class="lbl l-orange" style="height: 20px; font-size: 11px; padding: 0 6px">High</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Missing EUR.1 certificate</a>
+<p class="small muted">Juniper Toys · Felixstowe</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>2 options ready</b><span style="color: var(--green-strong); font-weight: 600"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: var(--grey); width: 24px; height: 24px; font-size: 10px; color: var(--on-light)">?</span><span class="muted">No owner yet</span></div>
+</article>
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3093</span><span class="lbl l-yellow" style="height: 20px; font-size: 11px; padding: 0 6px">Medium</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Tracking silent 6 h</a>
+<p class="small muted">Greenleaf Grocers · Lyon</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>1 option ready</b><span style="color: var(--green-strong); font-weight: 600"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #00a9ff; width: 24px; height: 24px; font-size: 10px; color: #fff">KM</span><span class="muted">1 d 6 h left</span></div>
+</article>
+<button class="btn btn-tertiary" style="color: var(--text2)">+ Add</button></div></section>
+<section style="background: var(--raised); border-radius: 12px; overflow: hidden"><div class="l-purple" style="padding: 10px 12px; display: flex; justify-content: space-between; font-weight: 600"><span>Needs approval</span><span>2</span></div><div style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3104</span><span class="lbl l-orange" style="height: 20px; font-size: 11px; padding: 0 6px">High</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Air uplift Antwerp → Osaka</a>
+<p class="small muted">Okami Electronics</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€3,950</b><span style="color: var(--green-strong); font-weight: 600">Arrives 9 h earlier</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #9d50dd; width: 24px; height: 24px; font-size: 10px; color: #fff">LH</span><span class="muted">Waiting on Anika · 42 m</span></div><div style="display: flex; gap: 6px; margin-top: 4px"><button class="btn btn-primary" style="height: 28px; flex: 1; justify-content: center">Approve</button><button class="btn btn-secondary" style="height: 28px">Decline</button></div>
+</article>
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3106</span><span class="lbl l-red" style="height: 20px; font-size: 11px; padding: 0 6px">Critical</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Re-book on MV Solenne</a>
+<p class="small muted">Kestrel Medical</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€6,200</b><span style="color: var(--green-strong); font-weight: 600">Arrives 1 d earlier</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #e2445c; width: 24px; height: 24px; font-size: 10px; color: #fff">MB</span><span class="muted">Waiting on Jonas · 1 h 10 m</span></div><div style="display: flex; gap: 6px; margin-top: 4px"><button class="btn btn-primary" style="height: 28px; flex: 1; justify-content: center">Approve</button><button class="btn btn-secondary" style="height: 28px">Decline</button></div>
+</article>
+<button class="btn btn-tertiary" style="color: var(--text2)">+ Add</button></div></section>
+<section style="background: var(--raised); border-radius: 12px; overflow: hidden"><div class="l-blue" style="padding: 10px 12px; display: flex; justify-content: space-between; font-weight: 600"><span>Ready to run</span><span>2</span></div><div style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3100</span><span class="lbl l-orange" style="height: 20px; font-size: 11px; padding: 0 6px">High</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Truck from Harwich instead</a>
+<p class="small muted">Casa Lumen Furniture</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€880</b><span style="color: var(--green-strong); font-weight: 600">Arrives 6 h earlier</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #037f4c; width: 24px; height: 24px; font-size: 10px; color: #fff">TW</span><span class="muted">Approved by Jonas</span></div><button class="btn btn-secondary" style="height: 28px; margin-top: 4px; justify-content: center">Start</button>
+</article>
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3109</span><span class="lbl l-red" style="height: 20px; font-size: 11px; padding: 0 6px">Critical</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Swap to pre-cooled trailer</a>
+<p class="small muted">Tavira Foods</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€1,640</b><span style="color: var(--green-strong); font-weight: 600">Arrives 4 h earlier</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #037f4c; width: 24px; height: 24px; font-size: 10px; color: #fff">TW</span><span class="muted">Approved by Anika</span></div><button class="btn btn-secondary" style="height: 28px; margin-top: 4px; justify-content: center">Start</button>
+</article>
+<button class="btn btn-tertiary" style="color: var(--text2)">+ Add</button></div></section>
+<section style="background: var(--raised); border-radius: 12px; overflow: hidden"><div class="l-orange" style="padding: 10px 12px; display: flex; justify-content: space-between; font-weight: 600"><span>Running</span><span>4</span></div><div style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3097</span><span class="lbl l-orange" style="height: 20px; font-size: 11px; padding: 0 6px">High</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Borrow 6 chassis from Waalhaven</a>
+<p class="small muted">Polaris Auto Parts</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€1,120</b><span style="color: var(--green-strong); font-weight: 600">Running 2 h</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #ff642e; width: 24px; height: 24px; font-size: 10px; color: #fff">SA</span><span class="muted">2 of 6 delivered</span></div>
+</article>
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3098</span><span class="lbl l-yellow" style="height: 20px; font-size: 11px; padding: 0 6px">Medium</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Switch to road for last leg</a>
+<p class="small muted">Nordwind Turbine Parts</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€2,300</b><span style="color: var(--green-strong); font-weight: 600">Running 5 h</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #e2445c; width: 24px; height: 24px; font-size: 10px; color: #fff">MB</span><span class="muted">Truck at Poznań</span></div>
+</article>
+<button class="btn btn-tertiary" style="color: var(--text2)">+ Add</button></div></section>
+<section style="background: var(--raised); border-radius: 12px; overflow: hidden"><div class="l-green" style="padding: 10px 12px; display: flex; justify-content: space-between; font-weight: 600"><span>Done this week</span><span>21</span></div><div style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3090</span><span class="lbl l-yellow" style="height: 20px; font-size: 11px; padding: 0 6px">Medium</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Re-wrap and re-deliver</a>
+<p class="small muted">Casa Lumen Furniture</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€1,150</b><span style="color: var(--green-strong); font-weight: 600">5 h earlier</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #ff642e; width: 24px; height: 24px; font-size: 10px; color: #fff">SA</span><span class="muted">Closed 12:10</span></div>
+</article>
+<article class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="small muted mono">INC-3071</span><span class="lbl l-orange" style="height: 20px; font-size: 11px; padding: 0 6px">High</span></div>
+<a href="Decisions.dc.html" style="color: var(--text); font-weight: 600">Split across two vessels</a>
+<p class="small muted">Okami Electronics</p>
+<div style="display: flex; justify-content: space-between" class="small"><b>€2,480</b><span style="color: var(--green-strong); font-weight: 600">On time</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center" class="small"><span class="avatar" style="background: #9d50dd; width: 24px; height: 24px; font-size: 10px; color: #fff">LH</span><span class="muted">Closed yesterday</span></div>
+</article>
+<button class="btn btn-tertiary" style="color: var(--text2)">+ Add</button></div></section>
+</div></div></main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

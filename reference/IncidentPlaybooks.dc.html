@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recovery playbooks — Driftwatch</title>
+
+<link rel="stylesheet" href="./driftwatch-theme-v2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dw {{themeClass}}" style="min-height: 1200px; display: flex; flex-direction: column; position: relative">
+<dc-import name="Topbar" theme="{{themeName}}" hint-size="100%,56px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; flex: 1">
+<dc-import name="Sidebar" theme="{{themeName}}" active="incidents" hint-size="248px,1144px"></dc-import>
+<main class="panel" style="flex: 999 1 560px; min-width: 0; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<dc-import name="IncidentHeader" tab="playbooks" theme="{{themeName}}" hint-size="100%,300px"></dc-import>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+<div><h2>Choose a recovery playbook</h2><p class="muted small" style="margin-top: 2px">Measured against Velora Pharma’s commitment of 4 Dec, 06:00 and the 6-hour temperature allowance. Anything over €2,500 needs approval from an Operations Manager.</p></div>
+<button class="btn btn-secondary" style="color: var(--text)"><span class="dot" style="background: var(--brand)"></span>Ask Driftwatch for another option</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<article class="card" style="border: 2px solid var(--primary); display: flex; flex-direction: column">
+<div style="padding: 16px 18px; border-bottom: 1px solid var(--border)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="chip chip-primary">Playbook A</span><span class="lbl l-green" style="height: 24px">Recommended</span></div>
+<h3 style="margin-top: 10px">Mobile genset, then road as planned</h3>
+<p class="small muted" style="margin-top: 4px">Rent a clip-on genset from Delta Reefer Services, keep the unit cooling, collect on schedule.</p>
+</div>
+<dl style="margin: 0; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; gap: 10px" class="small">
+<dt class="muted">Arrives</dt><dd style="margin: 0; font-weight: 600">4 Dec, 04:50</dd>
+<dt class="muted">Against commitment</dt><dd style="margin: 0; color: var(--green-strong); font-weight: 600">1 h 10 m early</dd>
+<dt class="muted">Extra cost</dt><dd style="margin: 0; font-weight: 600">€1,250</dd>
+<dt class="muted">Product risk</dt><dd style="margin: 0"><span class="lbl l-green" style="height: 22px; font-size: 12px">Low</span></dd>
+<dt class="muted">Approval</dt><dd style="margin: 0">Not needed</dd>
+</dl>
+<ul class="small" style="margin: 0; padding: 0 18px 0 34px; color: var(--text2); display: flex; flex-direction: column; gap: 4px">
+<li>Genset on site in 35 min (confirmed by phone, 14:31)</li>
+<li>Temperature back under 8 °C within about 40 min</li>
+<li>Uses 1 h 15 m of the 6 h allowance</li>
+</ul>
+<div style="padding: 16px 18px; margin-top: auto"><button class="btn btn-primary" style="width: 100%; justify-content: center">Run playbook A</button></div>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column">
+<div style="padding: 16px 18px; border-bottom: 1px solid var(--border)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="chip">Playbook B</span><span class="lbl l-purple" style="height: 24px">Needs approval</span></div>
+<h3 style="margin-top: 10px">Move cargo to a standby reefer</h3>
+<p class="small muted" style="margin-top: 4px">Shuttle to Waalhaven, cross-dock into a pre-cooled trailer from the Rhein Kühltrans pool.</p>
+</div>
+<dl style="margin: 0; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; gap: 10px" class="small">
+<dt class="muted">Arrives</dt><dd style="margin: 0; font-weight: 600">4 Dec, 08:30</dd>
+<dt class="muted">Against commitment</dt><dd style="margin: 0; color: var(--red-strong); font-weight: 600">2 h 30 m late</dd>
+<dt class="muted">Extra cost</dt><dd style="margin: 0; font-weight: 600">€2,900</dd>
+<dt class="muted">Product risk</dt><dd style="margin: 0"><span class="lbl l-green" style="height: 22px; font-size: 12px">Very low</span></dd>
+<dt class="muted">Approval</dt><dd style="margin: 0">Jonas Berg (Ops Manager)</dd>
+</dl>
+<ul class="small" style="margin: 0; padding: 0 18px 0 34px; color: var(--text2); display: flex; flex-direction: column; gap: 4px">
+<li>Trailer free from 17:00</li>
+<li>Re-palletising needs a QA witness</li>
+<li>Velora must accept a late delivery window</li>
+</ul>
+<div style="padding: 16px 18px; margin-top: auto"><button class="btn btn-secondary" style="width: 100%; justify-content: center">Request approval</button></div>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column">
+<div style="padding: 16px 18px; border-bottom: 1px solid var(--border)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="chip">Playbook C</span><span class="lbl l-red" style="height: 24px">Breaches</span></div>
+<h3 style="margin-top: 10px">Wait for the terminal repair</h3>
+<p class="small muted" style="margin-top: 4px">Leave the container on plug K7-12 until ECT engineers restore the feeder.</p>
+</div>
+<dl style="margin: 0; padding: 14px 18px; display: grid; grid-template-columns: 1fr auto; gap: 10px" class="small">
+<dt class="muted">Arrives</dt><dd style="margin: 0; font-weight: 600">4 Dec, 10:00 (estimate)</dd>
+<dt class="muted">Against commitment</dt><dd style="margin: 0; color: var(--red-strong); font-weight: 600">4 h late</dd>
+<dt class="muted">Extra cost</dt><dd style="margin: 0; font-weight: 600">€0</dd>
+<dt class="muted">Product risk</dt><dd style="margin: 0"><span class="lbl l-red" style="height: 22px; font-size: 12px">High</span></dd>
+<dt class="muted">Approval</dt><dd style="margin: 0">Not needed</dd>
+</dl>
+<ul class="small" style="margin: 0; padding: 0 18px 0 34px; color: var(--text2); display: flex; flex-direction: column; gap: 4px">
+<li>Repair time not confirmed</li>
+<li>Could use the whole 6 h allowance</li>
+<li>Batch may need QA release before use</li>
+</ul>
+<div style="padding: 16px 18px; margin-top: auto"><button class="btn btn-secondary" style="width: 100%; justify-content: center">Choose playbook C</button></div>
+</article>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<section class="card" style="padding: 16px 18px">
+<h3>Arrival vs. commitment</h3>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px" class="small">
+<div style="display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center"><span>Playbook A</span><div style="position: relative; height: 24px; background: var(--raised); border-radius: 10px"><span style="position: absolute; left: 0; width: 58%; top: 0; bottom: 0; background: var(--green); border-radius: 10px"></span></div></div>
+<div style="display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center"><span>Playbook B</span><div style="position: relative; height: 24px; background: var(--raised); border-radius: 10px"><span style="position: absolute; left: 0; width: 80%; top: 0; bottom: 0; background: var(--orange); border-radius: 10px"></span></div></div>
+<div style="display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center"><span>Playbook C</span><div style="position: relative; height: 24px; background: var(--raised); border-radius: 10px"><span style="position: absolute; left: 0; width: 92%; top: 0; bottom: 0; background: var(--red); border-radius: 10px"></span></div></div>
+<div style="display: grid; grid-template-columns: 90px 1fr; gap: 10px"><span></span><div style="display: flex; justify-content: space-between" class="muted"><span>Now 14:40</span><span style="font-weight: 600; color: var(--text)">Commitment 06:00 ↑ 66%</span><span>10:00</span></div></div>
+</div>
+</section>
+<section class="card" style="padding: 16px 18px">
+<h3>Similar past incidents</h3>
+<ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px" class="small">
+<li style="display: flex; justify-content: space-between; gap: 12px"><span><b>INC-2988</b> · genset failure at Maasvlakte, 14 Oct</span><span class="muted">Playbook A · €1,100 · on time</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span><b>INC-2841</b> · shore power cut, Antwerp, 2 Sep</span><span class="muted">Playbook B · €2,700 · 3 h late</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><span><b>INC-2702</b> · reefer alarm, Hamburg, 19 Jul</span><span class="muted">Waited · batch rejected</span></li>
+</ul>
+</section>
+</div>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { themeName: t, themeClass: t === 'dark' ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>
