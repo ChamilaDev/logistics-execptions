@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
-import { Columns3, Download, GanttChart, MapPin, Plus, Search, SearchX, Workflow, X } from "lucide-react"
+import { Download, Plus, Search, SearchX, Workflow, X } from "lucide-react"
 import { toast } from "sonner"
 
 import { AvatarStack } from "@/components/common/AvatarStack"
@@ -40,18 +40,11 @@ type Override = Partial<Pick<Incident, "ownerId" | "status">>
 // The desk, with the three people in the reference first.
 const deskIds = ["av", "tw", "lh", ...people.filter((p) => p.team.startsWith("Disruption Desk") || p.role === "Operations Manager").map((p) => p.id).filter((id) => !["av", "tw", "lh"].includes(id))]
 
-const otherViews = [
-  { value: "kanban", label: "Kanban", icon: Columns3 },
-  { value: "timeline", label: "Timeline", icon: GanttChart },
-  { value: "hub", label: "By hub", icon: MapPin },
-] as const
-
 export function IncidentsPage() {
   const [params] = useSearchParams()
   const view = savedViews.find((v) => v.view === params.get("view"))
   const { setOpen: setSheetOpen } = useNewIncidentSheet()
 
-  const [tab, setTab] = useState("table")
   const [query, setQuery] = useState("")
   const [persons, setPersons] = useState<ReadonlySet<string>>(() => new Set())
   const [filters, setFilters] = useState<BoardFilters>(defaultFilters)
@@ -146,23 +139,11 @@ export function IncidentsPage() {
         }
       />
 
-      <Tabs value={tab} onValueChange={setTab} className="gap-4">
-        <div className="flex items-end gap-6 border-b">
+      <Tabs value="table" className="gap-4">
+        <div className="border-b">
           <TabsList className="w-auto border-b-0">
             <TabsTrigger value="table">Main table</TabsTrigger>
-            {otherViews.map((v) => (
-              <TabsTrigger key={v.value} value={v.value}>
-                {v.label}
-              </TabsTrigger>
-            ))}
           </TabsList>
-          <button
-            type="button"
-            onClick={() => toast("Custom views are not part of the demo.")}
-            className="mb-px inline-flex h-10 cursor-pointer items-center gap-1 text-sm font-medium text-primary-text hover:underline"
-          >
-            <Plus className="size-4" aria-hidden="true" /> Add view
-          </button>
         </div>
 
         <TabsContent value="table" className="flex flex-col gap-4">
@@ -244,21 +225,6 @@ export function IncidentsPage() {
             />
           ) : null}
         </TabsContent>
-
-        {otherViews.map((v) => (
-          <TabsContent key={v.value} value={v.value}>
-            <EmptyState
-              icon={v.icon}
-              title={`${v.label} view is on its way`}
-              description="Only the main table is part of this demo."
-              action={
-                <Button variant="secondary" onClick={() => setTab("table")}>
-                  Back to main table
-                </Button>
-              }
-            />
-          </TabsContent>
-        ))}
       </Tabs>
     </Page>
   )
