@@ -32,6 +32,8 @@
   --brand: #6161ff;               /* logo, AI features */
   --brand-soft: #eeeeff;
   --brand-navy: #181b34;          /* login panel, email preview header: same in both themes */
+  --brand-navy-raised: #30324e;   /* tiles on the navy panel */
+  --on-navy-muted: #c5c7d4;       /* secondary text on navy (over 7:1 on both navy fills) */
 
   /* shadcn roles */
   --secondary: #ffffff;
@@ -110,6 +112,8 @@
   --brand: #6161ff;
   --brand-soft: #2a2a5c;
   --brand-navy: #181b34;
+  --brand-navy-raised: #30324e;
+  --on-navy-muted: #c5c7d4;
 
   --secondary: #1c1f38;
   --secondary-foreground: #e1e3ea;
@@ -177,6 +181,8 @@
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-raised: var(--brand-navy-raised);
+  --color-on-navy-muted: var(--on-navy-muted);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
