@@ -1,17 +1,16 @@
-import { Link, Outlet, useParams } from "react-router-dom"
-import { ChevronRight, SearchX } from "lucide-react"
+import { useState } from "react"
+import { Link, Outlet, useLocation, useParams } from "react-router-dom"
+import { SearchX } from "lucide-react"
 
-import { Chip } from "@/components/common/Chip"
 import { EmptyState } from "@/components/common/EmptyState"
-import { IncidentStatusPill } from "@/components/common/IncidentStatusPill"
-import { RouteTabs } from "@/components/common/RouteTabs"
-import { SeverityPill } from "@/components/common/SeverityPill"
 import { Page } from "@/components/layout/Page"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Button } from "@/components/ui/button"
-import { accountById, incidents } from "@/data/mock-data"
+import { incidentDetail, incidents, type Incident } from "@/data/mock-data"
+import { IncidentHeader } from "./detail/IncidentHeader"
+import { tabFromPath, type IncidentOutletContext } from "./detail/incidentContext"
 
-/** Shared IncidentHeader placeholder + route tabs for /incidents/:id/* */
+/** /incidents/:id/* — shared IncidentHeader and the four tab routes. */
 export function IncidentLayout() {
   const { id } = useParams()
   const incident = incidents.find((i) => i.id === id)
@@ -34,39 +33,29 @@ export function IncidentLayout() {
     )
   }
 
-  const base = `/incidents/${incident.id}`
+  // Keyed so local state resets when moving between incidents.
+  return <IncidentDetail key={incident.id} incident={incident} />
+}
+
+function IncidentDetail({ incident }: { incident: Incident }) {
+  const { pathname } = useLocation()
+  const tab = tabFromPath(pathname)
+  const [ownerId, setOwnerId] = useState<string | null>(incident.ownerId)
+  const [messagesSent, setMessagesSent] = useState(0)
+
+  const context: IncidentOutletContext = {
+    incident,
+    ownerId,
+    assign: setOwnerId,
+    messagesSent,
+    recordMessage: () => setMessagesSent((n) => n + 1),
+  }
+  const headline = incident.id === incidentDetail.id ? incidentDetail.headline : incident.title
+
   return (
-    <Page title={`${incident.id} · ${incident.title}`}>
-      <div className="flex flex-col gap-3">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Link to="/incidents" className="hover:text-foreground hover:underline">
-            Incidents
-          </Link>
-          <ChevronRight className="size-3.5" aria-hidden="true" />
-          <span aria-current="page" className="font-mono">
-            {incident.id}
-          </span>
-        </nav>
-        <div className="flex flex-wrap items-center gap-2">
-          <SeverityPill severity={incident.severity} />
-          <IncidentStatusPill status={incident.status} />
-          <Chip>{incident.cause}</Chip>
-        </div>
-        <PageHeader
-          title={incident.title}
-          subtitle={`${incident.id} · ${accountById(incident.accountId).name} · ${incident.location} · updated ${incident.updated}`}
-        />
-      </div>
-      <RouteTabs
-        aria-label="Incident sections"
-        tabs={[
-          { to: base, label: "Timeline", count: 11, end: true },
-          { to: `${base}/playbooks`, label: "Playbooks", count: 3 },
-          { to: `${base}/updates`, label: "Account updates" },
-          { to: `${base}/close`, label: "Close-out" },
-        ]}
-      />
-      <Outlet />
+    <Page title={`${incident.id} · ${headline}`}>
+      <IncidentHeader tab={tab} {...context} />
+      <Outlet context={context} />
     </Page>
   )
 }
