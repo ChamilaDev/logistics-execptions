@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { currentUserId, personById } from "@/data/mock-data"
+import { signOut } from "@/lib/session"
 
 export function UserMenu() {
   const me = personById(currentUserId)
@@ -52,7 +53,7 @@ export function UserMenu() {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link to="/login">
+          <Link to="/login" onClick={signOut}>
             <LogOut aria-hidden="true" /> Sign out
           </Link>
         </DropdownMenuItem>

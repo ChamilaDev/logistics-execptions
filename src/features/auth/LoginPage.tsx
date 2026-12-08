@@ -1,5 +1,5 @@
 import { useId, type FormEvent } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 import { KeyRound } from "lucide-react"
 import { toast } from "sonner"
 
@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { workspace } from "@/data/mock-data"
+import { safeNext, signIn as startSession } from "@/lib/session"
 
 const pillars = [
   { title: "Spot it", text: "Carrier, terminal and sensor feeds in one stream" },
@@ -21,10 +22,17 @@ const pillars = [
 export function LoginPage() {
   const id = useId()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const next = safeNext(params.get("next"))
 
+  /** No real authentication: every way in starts the demo session and opens the app. */
+  const enter = () => {
+    startSession()
+    navigate(next, { replace: true })
+  }
   const signIn = (e: FormEvent) => {
     e.preventDefault()
-    navigate("/")
+    enter()
   }
   const demoOnly = (what: string) => toast(what, { description: "Demo only: use Open demo or Sign in." })
 
@@ -124,9 +132,7 @@ export function LoginPage() {
               <p className="font-semibold">Just looking around?</p>
               <p className="mt-0.5 text-[13px] text-muted-foreground">Open the {workspace.name} demo as Anika de Vries, Disruption Lead.</p>
             </div>
-            <Button asChild>
-              <Link to="/">Open demo</Link>
-            </Button>
+            <Button onClick={enter}>Open demo</Button>
           </div>
         </div>
       </main>
